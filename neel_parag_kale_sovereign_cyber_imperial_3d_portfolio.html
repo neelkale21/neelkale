@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neel Parag Kale — Sovereign Cyber-Imperial 3D Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Orbitron, Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js (r128) & GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind Balanced Royal-Futuristic Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        royal: ['Cinzel', 'serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        imperial: {
+                            950: '#060911',
+                            900: '#0A0F1D',
+                            850: '#10182C',
+                            800: '#16213B',
+                        },
+                        gold: {
+                            100: '#FDF8E7',
+                            200: '#EFE2B2',
+                            300: '#DFC372',
+                            400: '#C9A441',
+                            500: '#A68328',
+                            600: '#7D6018',
+                        },
+                        plasma: {
+                            300: '#A5C4D4',
+                            400: '#6B9AC4',
+                            500: '#3B6E9C',
+                        },
+                        ivory: '#F5F2EB',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #060911;
+            color: #F5F2EB;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle Balanced Architectural Grid Overlay */
+        .cyber-grid-overlay {
+            background-size: 64px 64px;
+            background-image: 
+                linear-gradient(to right, rgba(201, 164, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(107, 154, 196, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
+        }
+
+        /* Refined Royal Metallic Gold & Slate-Silver Gradients */
+        .text-royal-gold {
+            background: linear-gradient(135deg, #FAF3DC 0%, #C9A441 48%, #EFE2B2 78%, #A68328 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-cyber-plasma {
+            background: linear-gradient(90deg, #EFE2B2 0%, #8FB8DE 55%, #C9A441 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-ivory-silk {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E5DEC9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Balanced Obsidian & Gilded Glassmorphism */
+        .royal-card {
+            background: linear-gradient(145deg, rgba(13, 19, 34, 0.45) 0%, rgba(7, 10, 19, 0.58) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(201, 164, 65, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(239, 226, 178, 0.1);
+            transition: background 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+        }
+
+        .royal-card.is-visible {
+            background: linear-gradient(145deg, rgba(11, 16, 30, 0.88) 0%, rgba(5, 8, 16, 0.95) 100%);
+        }
+
+        .royal-card:hover {
+            border-color: rgba(201, 164, 65, 0.48);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82), 0 0 24px rgba(107, 154, 196, 0.08), 0 0 18px rgba(201, 164, 65, 0.12), inset 0 1px 0 rgba(239, 226, 178, 0.2);
+        }
+
+        /* Sovereign Gilded Button */
+        .btn-sovereign {
+            background: linear-gradient(135deg, #EFE2B2 0%, #C9A441 52%, #A68328 100%);
+            color: #060911;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            box-shadow: 0 8px 24px rgba(201, 164, 65, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-sovereign:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(201, 164, 65, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            filter: brightness(1.04);
+        }
+
+        /* Interactive Light Click Micro-Animation & Ripple */
+        .interactive-click {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .interactive-click:active {
+            transform: scale(0.965);
+        }
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-expand 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            background: radial-gradient(circle, rgba(239, 226, 178, 0.38) 0%, rgba(107, 154, 196, 0.14) 60%, transparent 100%);
+            pointer-events: none;
+        }
+        @keyframes ripple-expand {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        /* Organization Web Logo Badge */
+        .org-logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.94);
+            padding: 4px;
+            object-fit: contain;
+            border: 1px solid rgba(201, 164, 65, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            flex-shrink: 0;
+        }
+
+        /* Fullscreen Interactive 3D Canvas */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            display: block;
+            cursor: grab;
+        }
+
+        #bg-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Draggable Arena Card Styling */
+        .draggable-card {
+            touch-action: pan-y;
+            user-select: none;
+            cursor: grab;
+        }
+        @media (min-width: 1024px) {
+            .draggable-card {
+                touch-action: none;
+            }
+        }
+        .draggable-card:active {
+            cursor: grabbing;
+            z-index: 30 !important;
+        }
+
+        /* 3D Perspective Tilt Container for Holo-Deck */
+        .holo-perspective {
+            perspective: 1100px;
+        }
+        .holo-device {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+        }
+
+        /* Scanline Pulse Animation */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+        /* Smooth Scroll Transparent-to-Dark Fade-In Reveal */
+        .scroll-fade-item {
+            opacity: 0.06;
+            filter: blur(6px) brightness(1.35);
+            transform: translateY(34px) scale(0.985);
+            transition:
+                opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, filter, transform;
+        }
+        .scroll-fade-item.is-visible {
+            opacity: 1;
+            filter: blur(0px) brightness(1);
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom Gold Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060911;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #7D6018, #C9A441, #6B9AC4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-imperial-950">
+
+    <!-- Scroll Progress Top Laser Line -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-gold-500 via-gold-200 to-plasma-400 z-50 w-0 shadow-[0_0_8px_rgba(201,164,65,0.5)]"></div>
+
+    <!-- Fullscreen 3D Sovereign Cyber-Astrolabe & Plasma Reactor -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Futuristic Grid & Radial Vignette Overlays -->
+    <div class="fixed inset-0 pointer-events-none z-[1] cyber-grid-overlay"></div>
+    <div class="fixed inset-0 pointer-events-none z-[1] bg-[radial-gradient(circle_at_center,transparent_24%,rgba(6,9,17,0.82)_100%)]"></div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-notification" class="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-8 z-50 sm:max-w-sm royal-card rounded-2xl p-3.5 sm:p-4 border border-gold-400/50 transform translate-x-[120%] opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-gold-400/20 to-plasma-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 shrink-0 mt-0.5">
+                <i class="fa-solid fa-crown text-xs"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="font-cyber font-bold text-xs uppercase tracking-wider text-gold-200">System Notice</h4>
+                <p id="toast-message" class="text-xs text-ivory/85 mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating 3D Telemetry, Pulse & Sound Control HUD (Retractable & Mobile Responsive) -->
+    <div id="hud-panel" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-40 royal-card rounded-2xl p-2 sm:p-3 border border-gold-400/35 flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 text-xs transition-all duration-300 ease-out origin-right">
+        <div id="hud-controls-inner" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-imperial-950/95 border border-plasma-400/25 font-mono text-[11px] text-plasma-300">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                <span id="hud-angle">000° AZ</span>
+            </div>
+
+            <div class="flex items-center gap-1">
+                <button data-mode="orbit" class="hud-mode-btn interactive-click px-2.5 py-2 sm:py-1.5 rounded-xl bg-gold-400 text-imperial-950 font-cyber text-[10px] font-bold uppercase transition-all">
+                    Orbit
+                </button>
+                <button data-mode="blueprint" class="hud-mode-btn interactive-click px-2.5 py-2 sm:py-1.5 rounded-xl bg-white/5 text-ivory/80 hover:text-gold-200 font-cyber text-[10px] uppercase transition-all">
+                    Holo-CAD
+                </button>
+                <button data-mode="kinetic" class="hud-mode-btn interactive-click px-2.5 py-2 sm:py-1.5 rounded-xl bg-white/5 text-ivory/80 hover:text-plasma-300 font-cyber text-[10px] uppercase transition-all">
+                    Overdrive
+                </button>
+            </div>
+
+            <button id="hud-pulse-btn" title="Discharge Energy Core Pulse" class="interactive-click px-2.5 py-2 sm:py-1.5 rounded-xl bg-plasma-400/15 hover:bg-plasma-400/25 border border-plasma-400/40 font-cyber text-[10px] text-plasma-300 transition-all">
+                <i class="fa-solid fa-bolt sm:mr-1"></i><span class="hidden xs:inline sm:inline">Pulse</span>
+            </button>
+
+            <button id="hud-speed-btn" title="Adjust Rotational Velocity" class="interactive-click px-2.5 py-2 sm:py-1.5 rounded-xl bg-white/5 hover:bg-gold-400/15 border border-gold-400/20 font-mono text-[10px] text-gold-200 transition-all">
+                <span id="hud-speed-label">1.0x</span>
+            </button>
+
+            <button id="hud-sound-btn" title="Toggle Harmonic Synth Audio" class="interactive-click p-2 sm:p-1.5 rounded-xl bg-white/5 hover:bg-gold-400/15 border border-gold-400/20 text-gold-300 transition-all">
+                <i id="hud-sound-icon" class="fa-solid fa-volume-high"></i>
+            </button>
+
+            <button id="hud-reset-btn" title="Recalibrate Astrolabe Gimbal" class="interactive-click p-2 sm:p-1.5 rounded-xl bg-white/5 hover:bg-gold-400/15 border border-gold-400/20 text-gold-300 transition-all">
+                <i class="fa-solid fa-compass"></i>
+            </button>
+        </div>
+
+        <!-- Retract / Minimize Cross Button -->
+        <button id="hud-minimize-btn" title="Minimize 3D Controls" aria-label="Minimize 3D Controls" class="interactive-click w-8 h-8 sm:w-7 sm:h-7 shrink-0 rounded-xl bg-gold-400/15 hover:bg-gold-400/30 border border-gold-400/40 flex items-center justify-center text-gold-200 transition-all">
+            <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+    </div>
+
+    <!-- Compact Side Restore Pill (Shown when 3D HUD is retracted) -->
+    <button id="hud-restore-btn" title="Expand 3D Controls" aria-label="Expand 3D Controls" class="fixed bottom-4 right-0 sm:bottom-6 z-40 royal-card rounded-l-2xl rounded-r-none py-3.5 pl-3.5 pr-3 border border-r-0 border-gold-400/45 text-gold-200 hover:text-white hover:pl-4 transition-all duration-300 translate-x-full opacity-0 pointer-events-none flex items-center gap-2 shadow-xl">
+        <i class="fa-solid fa-chevron-left text-xs text-plasma-300 animate-pulse"></i>
+        <i class="fa-solid fa-sliders text-xs text-gold-300"></i>
+    </button>
+
+    <!-- Top Cyber-Imperial Navigation Bar (Responsive Mobile Stack & Touch-Friendly Targets) -->
+    <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-8 pt-3 sm:pt-4">
+        <nav class="max-w-7xl mx-auto royal-card rounded-2xl px-3.5 sm:px-5 py-2.5 sm:py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 border border-gold-400/30">
+            <!-- Brand Title Only -->
+            <a href="#hero" class="interactive-click flex flex-col items-center sm:items-start py-0.5 px-1 rounded-lg group text-center sm:text-left">
+                <span class="font-royal font-bold text-sm sm:text-base tracking-widest text-ivory group-hover:text-gold-200 transition-colors leading-none">NEEL PARAG KALE</span>
+                <span class="font-mono text-[9px] sm:text-[10px] text-plasma-300 tracking-[0.16em] sm:tracking-[0.18em] uppercase mt-1">MESA CHAIR &bull; R&amp;D INVENTOR</span>
+            </a>
+
+            <!-- 3 Primary Top Navigation Buttons: 1. Home, 2. About Me, 3. Contact -->
+            <div class="flex items-center justify-center gap-1.5 sm:gap-3 w-full sm:w-auto">
+                <a href="#hero" class="interactive-click flex-1 sm:flex-initial justify-center px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl bg-white/5 hover:bg-gold-400/15 border border-gold-400/25 hover:border-gold-400/55 font-cyber text-[10px] sm:text-[11px] uppercase tracking-wider text-ivory hover:text-gold-200 flex items-center gap-1.5 sm:gap-2 transition-all">
+                    <i class="fa-solid fa-house text-gold-400 text-[10px]"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#about" class="interactive-click flex-1 sm:flex-initial justify-center px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl bg-white/5 hover:bg-gold-400/15 border border-gold-400/25 hover:border-gold-400/55 font-cyber text-[10px] sm:text-[11px] uppercase tracking-wider text-ivory hover:text-gold-200 flex items-center gap-1.5 sm:gap-2 transition-all">
+                    <i class="fa-solid fa-user-astronaut text-plasma-300 text-[10px]"></i>
+                    <span>About Me</span>
+                </a>
+                <a href="#correspondence" class="btn-sovereign interactive-click flex-1 sm:flex-initial justify-center px-3 sm:px-5 py-2.5 sm:py-2 rounded-xl font-cyber text-[10px] sm:text-[11px] uppercase tracking-wider flex items-center gap-1.5 sm:gap-2">
+                    <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                    <span>Contact</span>
+                </a>
+                <button onclick="openCommandPalette()" title="Open Quick Command Terminal" class="interactive-click hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-imperial-950/90 hover:bg-gold-400/15 border border-gold-400/25 font-mono text-xs text-gold-200 transition-all">
+                    <i class="fa-solid fa-terminal text-plasma-300 text-[10px]"></i>
+                    <kbd class="text-[10px] text-ivory/75">⌘K</kbd>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Editorial Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
+
+        <!-- HERO SECTION -->
+        <section id="hero" data-stage="0" class="min-h-screen flex flex-col justify-center pt-36 sm:pt-28 pb-16 sm:pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6 hero-stagger">
+                    <!-- Futuristic Telemetry Badge -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full royal-card border border-gold-400/35">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-gold-200">
+                            JALGAON, INDIA &bull; CHAIRPERSON, MESA (DBATU)
+                        </span>
+                    </div>
+
+                    <!-- Sovereign Name & Dynamic Role Typewriter -->
+                    <div>
+                        <p class="font-cyber text-[11px] sm:text-sm uppercase tracking-[0.22em] sm:tracking-[0.32em] text-plasma-300 mb-2">
+                            SOVEREIGN ENGINEERING &amp; RESEARCH DOSSIER
+                        </p>
+                        <h1 class="font-royal font-black text-3xl sm:text-6xl xl:text-7xl tracking-wide leading-[1.08] text-royal-gold uppercase">
+                            Neel Parag Kale
+                        </h1>
+                        <div class="mt-3 flex items-center gap-2 font-cyber text-sm sm:text-xl text-ivory min-h-[1.75rem]">
+                            <span class="text-gold-300 shrink-0">&gt;</span>
+                            <span id="dynamic-role-text" class="text-cyber-plasma font-bold break-words">Mechanical &amp; Robotics Architect</span>
+                            <span class="w-2 h-4 sm:h-5 bg-gold-300 inline-block animate-pulse shrink-0"></span>
+                        </div>
+                        <p class="font-editorial italic text-lg sm:text-2xl text-ivory/90 mt-2 font-medium">
+                            B.Tech Mechanical Engineering (Minor: Computer Engineering) &bull; Patent Inventor &bull; Quantitative Analyst
+                        </p>
+                    </div>
+
+                    <!-- Interactive Quick-Copy Contact Chips -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 text-xs font-mono">
+                        <button onclick="copyField('neelkale21@gmail.com', 'Email Address')" class="interactive-click royal-card px-3.5 py-2.5 sm:py-2 rounded-xl border border-gold-400/30 text-gold-200 hover:border-gold-400 flex items-center justify-between sm:justify-start gap-2 transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-solid fa-envelope text-gold-300 shrink-0"></i>
+                                <span class="truncate">neelkale21@gmail.com</span>
+                            </span>
+                            <i class="fa-regular fa-copy text-[10px] opacity-70 shrink-0"></i>
+                        </button>
+                        <a href="https://www.linkedin.com/in/neelkale" target="_blank" rel="noopener noreferrer" class="interactive-click royal-card px-3.5 py-2.5 sm:py-2 rounded-xl border border-gold-400/30 text-plasma-300 hover:border-plasma-400 flex items-center justify-between sm:justify-start gap-2 transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i class="fa-brands fa-linkedin text-plasma-300 shrink-0"></i>
+                                <span class="truncate">www.linkedin.com/in/neelkale</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75 shrink-0"></i>
+                        </a>
+                    </div>
+
+                    <!-- Executive Manifesto -->
+                    <p class="text-ivory/80 text-sm sm:text-lg max-w-2xl leading-relaxed font-light">
+                        Engineering next-generation physical intelligence: from <strong class="text-ivory font-medium">Indian Patent Form 2 magneto-elastic hystuators</strong> and <strong class="text-plasma-300 font-medium">zero-silicon thermo-fluidic robotic swarms</strong> to <strong class="text-gold-200 font-medium">Oracle OCI AI (93.3%)</strong> and quantitative investment models across <strong class="text-gold-200 font-medium">8 Fortune 500 simulations</strong>.
+                    </p>
+
+                    <!-- Sovereign CTAs -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+                        <a href="#research" class="btn-sovereign interactive-click px-6 sm:px-7 py-4 rounded-2xl font-cyber text-xs uppercase flex items-center justify-center gap-3">
+                            <span>Explore Holo-Projects Arena</span>
+                            <i class="fa-solid fa-atom"></i>
+                        </a>
+                        <a href="#about" class="interactive-click royal-card px-6 py-4 rounded-2xl font-cyber text-xs uppercase tracking-wider text-gold-200 hover:text-white border border-gold-400/35 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-scroll text-gold-300"></i>
+                            <span>Read My Story</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side Cyber-Imperial Telemetry Console -->
+                <div class="lg:col-span-5 hero-stagger">
+                    <div class="royal-card rounded-3xl p-7 sm:p-8 border border-gold-400/40 space-y-5 relative overflow-hidden">
+                        <!-- Subtle Animated Scanline -->
+                        <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-gold-400/5 to-transparent pointer-events-none animate-scanline"></div>
+
+                        <div class="flex items-center justify-between border-b border-gold-400/20 pb-4">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-plasma-300">EXECUTIVE TELEMETRY</span>
+                                <h2 class="font-royal font-bold text-xl text-ivory mt-0.5">Sovereign Command Metrics</h2>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400/20 to-plasma-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300">
+                                <i class="fa-solid fa-chess-king text-xl"></i>
+                            </div>
+                        </div>
+
+                        <!-- 4 Core Telemetry Counters -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-imperial-950/90 border border-gold-400/20">
+                                <div class="font-cyber font-extrabold text-2xl text-royal-gold">7+ EVENTS</div>
+                                <div class="font-mono text-[10px] text-ivory/75 uppercase mt-0.5">MESA Chair (DBATU)</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-imperial-950/90 border border-plasma-400/20">
+                                <div class="font-cyber font-extrabold text-2xl text-cyber-plasma">8 GLOBAL</div>
+                                <div class="font-mono text-[10px] text-ivory/75 uppercase mt-0.5">Fortune 500 Simulations</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-imperial-950/90 border border-gold-400/20">
+                                <div class="font-cyber font-extrabold text-2xl text-royal-gold">7 BODIES</div>
+                                <div class="font-mono text-[10px] text-ivory/75 uppercase mt-0.5">ASME, NSPE, CSME, ICorr</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-imperial-950/90 border border-plasma-400/20">
+                                <div class="font-cyber font-extrabold text-2xl text-cyber-plasma">93.3%</div>
+                                <div class="font-mono text-[10px] text-ivory/75 uppercase mt-0.5">Oracle OCI AI Score</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-gold-400/12 via-plasma-400/8 to-imperial-950/90 border border-gold-400/35">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] text-plasma-300 uppercase tracking-wider">Harvard-Designed Aspire Leaders</span>
+                                <span class="px-2 py-0.5 rounded bg-gold-400 text-imperial-950 font-cyber text-[10px] font-bold">TOP 21%</span>
+                            </div>
+                            <p class="font-royal font-semibold text-sm text-ivory mt-1">
+                                22,975 Finalists / 108,016 Global Applicants
+                            </p>
+                            <p class="text-xs text-ivory/70 mt-0.5">Cohort 4 Graduate (Dec 2026) &bull; Co-founded by HBS Faculty</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-imperial-950/80 border border-gold-400/20 flex items-center justify-between text-xs">
+                            <div>
+                                <span class="font-mono text-[10px] text-gold-400 uppercase block">Polyglot &amp; Financial Clearance</span>
+                                <span class="text-ivory/90 mt-0.5 block">EN &bull; HI &bull; MR &bull; French A2 &bull; SEBI/NISM Certified</span>
+                            </div>
+                            <i class="fa-solid fa-shield-halved text-gold-300 text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: ABOUT ME -->
+        <section id="about" data-stage="1" class="py-24 reveal-section">
+            <div class="royal-card rounded-3xl p-8 sm:p-12 border border-gold-400/35 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block">Biography &amp; Engineering Philosophy // About Me</span>
+                        <h2 class="font-royal font-bold text-3xl sm:text-5xl text-ivory-silk leading-tight">
+                            Bridging Physical Mechanics, Autonomous Intelligence &amp; Strategic Finance
+                        </h2>
+                        <p class="font-editorial italic text-xl sm:text-2xl text-gold-200/90">
+                            &ldquo;True engineering elegance emerges where zero-power mechanical compliance meets computational precision.&rdquo;
+                        </p>
+                        <div class="space-y-4 text-ivory/80 text-sm sm:text-base leading-relaxed font-light">
+                            <p>
+                                I am <strong class="text-ivory font-semibold">Neel Parag Kale</strong>, a Mechanical Engineering undergraduate pursuing my B.Tech with a multidisciplinary Minor in Computer Engineering at <strong class="text-gold-200 font-medium">Dr. Babasaheb Ambedkar Technological University (DBATU)</strong>, building upon an <strong class="text-ivory font-medium">MSBTE Diploma in Mechanical Engineering</strong>. Currently, I serve as the appointed <strong class="text-gold-200 font-medium">Chairperson of the Mechanical Engineering Student Association (MESA)</strong>, where I lead student-faculty engineering initiatives and have directed 7+ technical symposiums.
+                            </p>
+                            <p>
+                                My curiosity lives at the intersection of hardware and high-consequence systems. Rather than treating mechanical design, software, and financial strategy as separate worlds, I synthesize them—drafting <strong class="text-ivory font-medium">Indian Patent Form 2 specifications</strong> for zero-power magneto-elastic compliant joints via <strong class="text-plasma-300 font-medium">AutoLISP</strong>, authoring research monographs on <strong class="text-ivory font-medium">zero-silicon thermo-fluidic swarm robotics</strong>, and validating quantitative valuation models across <strong class="text-gold-200 font-medium">J.P. Morgan, Fidelity International, Bank of America, and Citi</strong> simulations.
+                            </p>
+                            <p>
+                                Driven by continuous rigor, I hold active memberships across 7 international engineering and physics societies—including <strong class="text-ivory font-medium">ASME, NSPE, CSME, and the Institute of Corrosion (UK)</strong>—and remain committed to solving frontier challenges in robotics, industrial automation, and deep-tech R&amp;D.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Core Pillars & Quick Facts -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="p-5 rounded-2xl bg-imperial-950/90 border border-gold-400/25 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-royal font-bold text-base text-ivory">Hardware-First Deep Tech</h3>
+                                <p class="text-xs text-ivory/75 mt-1 leading-relaxed">Compliant mechanisms, CAD/CAM/CAE (AutoCAD, Fusion 360, SOLIDWORKS), thermo-fluidics, and ROS robotics.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-imperial-950/90 border border-plasma-400/25 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-plasma-400/15 border border-plasma-400/35 flex items-center justify-center text-plasma-300 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-royal font-bold text-base text-ivory">Cloud, AI &amp; Algorithmic Logic</h3>
+                                <p class="text-xs text-ivory/75 mt-1 leading-relaxed">Oracle OCI AI Foundations Associate (93.3%), AWS 13-module cloud architecture, C, Python, and Java/Kotlin.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-imperial-950/90 border border-gold-400/25 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-royal font-bold text-base text-ivory">Executive &amp; Quantitative Acumen</h3>
+                                <p class="text-xs text-ivory/75 mt-1 leading-relaxed">Harvard-designed Aspire Leaders finalist (Top 21%), SEBI-NISM certified, and M&amp;A / portfolio risk modeling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION I: LEADERSHIP, INSTITUTIONAL GOVERNANCE & INTERACTIVE 3D HOLO-DECK -->
+        <section id="leadership" data-stage="1" class="py-24 reveal-section">
+            <div class="max-w-3xl mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block mb-2">Section 01 // Institutional Command &amp; Interactive Holo-Deck</span>
+                <h2 class="font-royal font-bold text-3xl sm:text-5xl text-ivory-silk">Leadership &amp; Institutional Governance</h2>
+                <p class="font-editorial italic text-xl text-gold-200/85 mt-2">
+                    Appointed student governance, cohort-topping research authorship, and interactive 3D milestone telemetry.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Appointed Governance Cards -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Flagship Appointment: Chairperson, MESA (DBATU) -->
+                    <div class="royal-card rounded-3xl p-8 border border-gold-400/40">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span class="px-4 py-1.5 rounded-full bg-gold-400 text-imperial-950 font-cyber text-[10px] font-bold uppercase tracking-wider">
+                                Appointed Governance
+                            </span>
+                            <span class="font-mono text-xs text-plasma-300">OCT 2025 &ndash; PRESENT</span>
+                        </div>
+
+                        <h3 class="font-royal font-bold text-2xl sm:text-3xl text-royal-gold">
+                            Chairperson, Mechanical Engineering Student Association (MESA)
+                        </h3>
+                        <p class="font-editorial italic text-xl text-ivory mt-1">
+                            Dr. Babasaheb Ambedkar Technological University (DBATU) &bull; Appointed by HOD &amp; Principal
+                        </p>
+
+                        <ul class="mt-5 space-y-3 text-ivory/85 text-sm sm:text-base leading-relaxed">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-crown text-gold-400 text-xs mt-1.5"></i>
+                                <span>Orchestrated planning, budgeting, and execution of <strong class="text-gold-200">7+ department-wide technical symposiums and engineering events</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-crown text-gold-400 text-xs mt-1.5"></i>
+                                <span>Built and commanded a multidisciplinary core team of student coordinators across logistics, faculty liaison, and campus outreach.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-crown text-gold-400 text-xs mt-1.5"></i>
+                                <span>Aligned student engineering initiatives with departmental objectives and academic governance under the Principal and Head of Department.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Genius Group Global & Diplomacy Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="royal-card rounded-3xl p-6 border border-gold-400/30">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-plasma-300">DUBAI, UAE &bull; NOV&ndash;DEC 2021</span>
+                            <h3 class="font-royal font-bold text-lg text-ivory mt-1">
+                                Virtual Research &amp; White Paper Intern
+                            </h3>
+                            <p class="font-editorial italic text-base text-gold-300">Genius Group Global (GeniusPro)</p>
+                            <p class="text-ivory/80 text-xs sm:text-sm mt-2.5 leading-relaxed">
+                                Authored ed-tech white papers; awarded formal <strong class="text-gold-200">LoR from Chairman Dr. Shahid Cholayil</strong> citing <strong class="text-ivory">highest grades in the entire cohort</strong>.
+                            </p>
+                        </div>
+
+                        <div class="royal-card rounded-3xl p-6 border border-gold-400/30">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-plasma-300">DIPLOMACY &amp; SUMMITS &bull; 2020&ndash;2021</span>
+                            <h3 class="font-royal font-bold text-lg text-ivory mt-1">
+                                IMUN Delegate &amp; IIT Kanpur Ambassador
+                            </h3>
+                            <p class="text-ivory/80 text-xs sm:text-sm mt-2.5 leading-relaxed">
+                                <strong class="text-gold-200">IMUN Conference 59.0</strong> Delegate &amp; Ambassador; <strong class="text-ivory">Antaragni &rsquo;21 (IIT Kanpur)</strong> Ambassador; <strong class="text-ivory">World Book of Records (UK)</strong> &amp; 3G IRPS (IIT Madras Research Park) summits.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive 3D Tilting Executive Holo-Deck -->
+                <div class="lg:col-span-5 holo-perspective">
+                    <div id="holo-device" class="holo-device royal-card rounded-[2rem] p-6 sm:p-7 border-2 border-gold-400/40 relative overflow-hidden">
+                        <!-- Top Device Speaker & Telemetry Notch -->
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-gold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-plasma-400"></span>
+                            </div>
+                            <span class="font-cyber text-[10px] tracking-[0.2em] text-plasma-300 uppercase">HOLO-COMM v4.2 // INTERACTIVE</span>
+                        </div>
+
+                        <!-- Interactive Screen Readout -->
+                        <div class="rounded-2xl bg-imperial-950/95 border border-gold-400/25 p-5 min-h-[250px] flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,164,65,0.1),transparent_60%)] pointer-events-none"></div>
+
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase">
+                                    <span id="holo-tag">NODE 01 // MESA GOVERNANCE</span>
+                                    <span id="holo-year" class="text-plasma-300">2025 &ndash; PRESENT</span>
+                                </div>
+                                <h4 id="holo-title" class="font-royal font-bold text-xl text-royal-gold mt-2">
+                                    Chairperson, MESA (DBATU)
+                                </h4>
+                                <p id="holo-desc" class="text-xs sm:text-sm text-ivory/85 mt-2.5 leading-relaxed">
+                                    Appointed by HOD &amp; Principal. Directed 7+ departmental engineering events, technical workshops, and cross-functional student teams.
+                                </p>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-gold-400/20 flex items-center justify-between font-mono text-[11px]">
+                                <span id="holo-stat" class="text-emerald-300">IMPACT: 7+ EVENTS DELIVERED</span>
+                                <span class="text-ivory/50">TAP BUTTONS BELOW</span>
+                            </div>
+                        </div>
+
+                        <!-- Tactile Holo-Deck Hardware Buttons -->
+                        <div class="grid grid-cols-4 gap-2 mt-4">
+                            <button onclick="switchHoloNode(0)" class="holo-btn interactive-click py-2.5 rounded-xl bg-gold-400 text-imperial-950 font-cyber text-[10px] font-bold uppercase transition-all">
+                                01. MESA
+                            </button>
+                            <button onclick="switchHoloNode(1)" class="holo-btn interactive-click py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/80 font-cyber text-[10px] uppercase transition-all">
+                                02. DUBAI
+                            </button>
+                            <button onclick="switchHoloNode(2)" class="holo-btn interactive-click py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/80 font-cyber text-[10px] uppercase transition-all">
+                                03. HARVARD
+                            </button>
+                            <button onclick="switchHoloNode(3)" class="holo-btn interactive-click py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/80 font-cyber text-[10px] uppercase transition-all">
+                                04. NASA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION II: ACADEMIC LINEAGE & EXECUTIVE DIPLOMAS -->
+        <section id="academics" data-stage="2" class="py-24 reveal-section">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block mb-2">Section 02 // Scholarly Pedigree, Executive MBA &amp; Fellowships</span>
+                <h2 class="font-royal font-bold text-3xl sm:text-5xl text-ivory-silk">Academic Lineage &amp; Executive Diplomas</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                <!-- Degree 1: B.Tech + CS Minor -->
+                <div class="royal-card rounded-3xl p-7 sm:p-8 border-l-4 border-l-gold-400">
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <div class="flex items-center gap-3">
+                            <img src="https://logo.clearbit.com/dbatu.ac.in" onerror="this.style.display='none'" alt="DBATU Logo" class="org-logo-badge">
+                            <span class="font-mono text-xs text-gold-400 uppercase tracking-wider">Aug 2025 &ndash; Aug 2028 (Expected)</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-gold-400/10 text-gold-200 font-mono text-[11px]">DBATU Lonere / Jalgaon</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-xl sm:text-2xl text-ivory">
+                        Bachelor of Technology (B.Tech) in Mechanical Engineering
+                    </h3>
+                    <p class="font-editorial italic text-lg text-gold-300 mt-1">
+                        Multidisciplinary Minor in Computer Engineering &bull; COET NMKCJ
+                    </p>
+                    <p class="text-sm text-ivory/75 mt-3 leading-relaxed">
+                        <strong class="text-ivory">Dr. Babasaheb Ambedkar Technological University (DBATU)</strong>. Synthesizing solid mechanics, thermal-fluidic systems, robotics kinematics, and algorithmic computer science.
+                    </p>
+                </div>
+
+                <!-- Degree 2: Diploma in Mechanical Engineering -->
+                <div class="royal-card rounded-3xl p-7 sm:p-8 border-l-4 border-l-plasma-400">
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <div class="flex items-center gap-3">
+                            <img src="https://logo.clearbit.com/msbte.org.in" onerror="this.style.display='none'" alt="MSBTE Logo" class="org-logo-badge">
+                            <span class="font-mono text-xs text-plasma-300 uppercase tracking-wider">Jun 2022 &ndash; Jun 2025</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-plasma-400/10 text-plasma-300 font-mono text-[11px]">MSBTE Board</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-xl sm:text-2xl text-ivory">
+                        Diploma in Mechanical Engineering
+                    </h3>
+                    <p class="font-editorial italic text-lg text-gold-300 mt-1">
+                        Maharashtra State Board of Technical Education (MSBTE)
+                    </p>
+                    <p class="text-sm text-ivory/75 mt-3 leading-relaxed">
+                        Completed comprehensive technical training in manufacturing processes, machine design, industrial AutoCAD drafting, and automated packaging machinery capstone design.
+                    </p>
+                </div>
+
+                <!-- Fellowship: Aspire Leaders Program -->
+                <div class="royal-card rounded-3xl p-7 sm:p-8 border-l-4 border-l-emerald-400">
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <div class="flex items-center gap-3">
+                            <img src="https://logo.clearbit.com/aspireleaders.org" onerror="this.style.display='none'" alt="Aspire Institute Logo" class="org-logo-badge">
+                            <span class="font-mono text-xs text-emerald-300 uppercase tracking-wider">Cohort 4 Graduate &bull; Dec 2026</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-900/50 text-emerald-200 font-mono text-[11px]">40 Hours &bull; Top 21%</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-xl sm:text-2xl text-ivory">
+                        Aspire Leaders Program (Aspire Institute)
+                    </h3>
+                    <p class="font-editorial italic text-lg text-gold-300 mt-1">
+                        Co-founded by Harvard Business School Professors Tarun Khanna &amp; Karim Lakhani
+                    </p>
+                    <p class="text-sm text-ivory/80 mt-3 leading-relaxed">
+                        Selected among <strong class="text-gold-200">22,975 global finalists out of 108,016 applicants</strong>. Completed rigorous 6-week leadership, digital transformation, and social impact curriculum.
+                    </p>
+                </div>
+
+                <!-- Online MBA & Professional Diplomas -->
+                <div class="royal-card rounded-3xl p-7 sm:p-8 border-l-4 border-l-amber-500">
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <div class="flex items-center gap-3">
+                            <img src="https://logo.clearbit.com/academyeurope.org" onerror="this.style.display='none'" alt="Academy Europe Logo" class="org-logo-badge">
+                            <span class="font-mono text-xs text-gold-400 uppercase tracking-wider">Reg. 00220403112 &bull; Jul 2023</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-gold-400/10 text-gold-200 font-mono text-[11px]">66 Credits &bull; Germany</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-xl sm:text-2xl text-ivory">
+                        Online MBA &amp; Specialized Engineering Diplomas
+                    </h3>
+                    <p class="font-editorial italic text-lg text-gold-300 mt-1">
+                        Academy Europe Open University (Hamb&uuml;hren, Germany)
+                    </p>
+                    <p class="text-sm text-ivory/80 mt-2.5 leading-relaxed">
+                        Completed 66-credit Online MBA (Finance, Strategy, Project &amp; Quality Management) alongside Professional Diplomas in <strong class="text-gold-200">NASA System Engineering</strong>, <strong class="text-gold-200">Nuclear Engineering</strong>, <strong class="text-gold-200">Software Engineering</strong>, <strong class="text-gold-200">Bioseparations Engineering</strong>, and <strong class="text-gold-200">Certified Ethical Hacker</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION III: INTERACTIVE DRAGGABLE PATENTS, PROTOTYPES & RESEARCH ARENA -->
+        <section id="research" data-stage="3" class="py-16 sm:py-24 reveal-section">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block mb-2">Section 03 // Interactive Physics Playground &amp; Archival Plates</span>
+                    <h2 class="font-royal font-bold text-3xl sm:text-5xl text-ivory-silk">Patents, Prototypes &amp; Research Arena</h2>
+                    <p class="font-editorial italic text-lg sm:text-xl text-gold-200/85 mt-1">
+                        Tap any holographic plate to inspect full technical specifications (or drag on desktop to arrange).
+                    </p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="resetDraggableCards()" class="interactive-click px-4 py-2.5 rounded-xl bg-plasma-400/15 hover:bg-plasma-400/25 border border-plasma-400/40 font-cyber text-[11px] text-plasma-300 uppercase transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-to-dot"></i>
+                        <span>Re-Align Grid</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="draggable-arena" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 relative">
+                <!-- 1. Monolithic Magneto-Elastic Bistable Joint -->
+                <article data-dossier="patent" class="draggable-card royal-card rounded-3xl p-7 flex flex-col justify-between group border-gold-400/40">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/45 text-gold-200 font-mono text-[10px] font-semibold">
+                                INDIAN PATENT FORM 2
+                            </span>
+                            <span class="font-mono text-[10px] text-plasma-300 flex items-center gap-1"><i class="fa-solid fa-up-down-left-right"></i> DRAG</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-xl text-ivory group-hover:text-gold-300 transition-colors leading-snug">
+                            Monolithic Magneto-Elastic Bistable Joint
+                        </h3>
+                        <p class="font-editorial italic text-base text-gold-200/85 mt-1">
+                            Zero-Power Compliant Hystuator Architecture
+                        </p>
+                        <p class="text-ivory/75 text-sm leading-relaxed mt-3.5">
+                            Monolithic compliant <strong class="text-ivory">hystuator</strong> locking into dual deterministic kinematic equilibria with zero holding current, synthesized via custom <span class="font-mono text-xs text-plasma-300">AutoLISP</span> 3D CAD solid generators.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-ivory/60">AutoLISP &bull; Form 2 Spec</span>
+                        <span class="font-cyber text-[11px] uppercase tracking-wider text-gold-300 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                            Open Spec <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- 2. D-Shape Polythene Handle Cutting Machine -->
+                <article data-dossier="dshape" class="draggable-card royal-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/45 text-amber-200 font-mono text-[10px] font-semibold">
+                                MSBTE CAPSTONE // 2024&ndash;25
+                            </span>
+                            <span class="font-mono text-[10px] text-plasma-300 flex items-center gap-1"><i class="fa-solid fa-up-down-left-right"></i> DRAG</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-xl text-ivory group-hover:text-gold-300 transition-colors leading-snug">
+                            D-Shape Polythene Handle Cutting Machine
+                        </h3>
+                        <p class="font-editorial italic text-base text-gold-200/85 mt-1">
+                            Adjustable Industrial Packaging Machinery
+                        </p>
+                        <p class="text-ivory/75 text-sm leading-relaxed mt-3.5">
+                            Precision mechanical cutting system engineered in <strong class="text-ivory">AutoCAD</strong> for variable handle dimensions and polymer gauge thicknesses with semi-automatic to fully automatic actuation.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-ivory/60">AutoCAD &bull; Manufacturing</span>
+                        <span class="font-cyber text-[11px] uppercase tracking-wider text-gold-300 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                            Open Spec <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- 3. Internal Thermo-Fluidic Analog Computation -->
+                <article data-dossier="thermofluidic" class="draggable-card royal-card rounded-3xl p-7 flex flex-col justify-between group border-plasma-400/35">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-900/60 border border-emerald-400/45 text-emerald-300 font-mono text-[10px] font-semibold">
+                                MONOGRAPH // SEPT 2026
+                            </span>
+                            <span class="font-mono text-[10px] text-plasma-300 flex items-center gap-1"><i class="fa-solid fa-up-down-left-right"></i> DRAG</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-xl text-ivory group-hover:text-plasma-300 transition-colors leading-snug">
+                            Internal Thermo-Fluidic Analog Computation for Zero-Silicon Swarm Kinematics
+                        </h3>
+                        <p class="font-editorial italic text-base text-gold-200/85 mt-1">
+                            Logic-Gated Microfluidic Oscillators
+                        </p>
+                        <p class="text-ivory/75 text-sm leading-relaxed mt-3.5">
+                            Establishes embodied analog computation using logic-gated microfluidic oscillators and thermal-feedback loops to coordinate swarm locomotion in radiation-extreme environments without silicon chips.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-ivory/60">Thermo-Fluidics &bull; Swarms</span>
+                        <span class="font-cyber text-[11px] uppercase tracking-wider text-plasma-300 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                            Open Spec <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- 4. Energy Autonomy in Robotics (RTG Swarm Hubs) -->
+                <article data-dossier="rtg" class="draggable-card royal-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-sky-900/60 border border-sky-400/45 text-sky-200 font-mono text-[10px] font-semibold">
+                                CONCEPT STUDY // 2026
+                            </span>
+                            <span class="font-mono text-[10px] text-plasma-300 flex items-center gap-1"><i class="fa-solid fa-up-down-left-right"></i> DRAG</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-xl text-ivory group-hover:text-gold-300 transition-colors leading-snug">
+                            Energy Autonomy in Robotics: Nuclear-Powered Self-Sustaining Swarm Hubs
+                        </h3>
+                        <p class="font-editorial italic text-base text-gold-200/85 mt-1">
+                            RTG Persistent Energy-Hub Mathematical Framework
+                        </p>
+                        <p class="text-ivory/75 text-sm leading-relaxed mt-3.5">
+                            System architecture and mathematical energy-routing framework deploying Radioisotope Thermoelectric Generator (RTG) robots as persistent charging &ldquo;energy hub&rdquo; nodes in extreme terrains.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-ivory/60">RTG Power &bull; Swarm Graph</span>
+                        <span class="font-cyber text-[11px] uppercase tracking-wider text-gold-300 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                            Open Spec <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- 5. Self-Healing Search-and-Rescue & Space-Exploration Robot -->
+                <article data-dossier="selfhealing" class="draggable-card royal-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-rose-950/80 border border-rose-400/45 text-rose-200 font-mono text-[10px] font-semibold">
+                                CONCEPT STUDY // 2026
+                            </span>
+                            <span class="font-mono text-[10px] text-plasma-300 flex items-center gap-1"><i class="fa-solid fa-up-down-left-right"></i> DRAG</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-xl text-ivory group-hover:text-gold-300 transition-colors leading-snug">
+                            Self-Healing Search-and-Rescue &amp; Space-Exploration Robot
+                        </h3>
+                        <p class="font-editorial italic text-base text-gold-200/85 mt-1">
+                            Three-Layer Protective Skin &amp; Multi-Modal Sensing
+                        </p>
+                        <p class="text-ivory/75 text-sm leading-relaxed mt-3.5">
+                            Conceptual design of a tri-layer self-healing elastomeric skin coupled with distributed tactile/thermal sensing for structural resilience in disaster zones and orbital/planetary missions.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-ivory/60">Space Robotics &bull; Materials</span>
+                        <span class="font-cyber text-[11px] uppercase tracking-wider text-gold-300 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                            Open Spec <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- 6. Full-Stack & Offline-First Software Systems -->
+                <article data-dossier="software" class="draggable-card royal-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-900/60 border border-purple-400/45 text-purple-200 font-mono text-[10px] font-semibold">
+                                MOBILE &amp; EDGE SYSTEMS
+                            </span>
+                            <span class="font-mono text-[10px] text-plasma-300 flex items-center gap-1"><i class="fa-solid fa-up-down-left-right"></i> DRAG</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-xl text-ivory group-hover:text-gold-300 transition-colors leading-snug">
+                            Full-Stack Android &amp; Offline-First Couchbase Systems
+                        </h3>
+                        <p class="font-editorial italic text-base text-gold-200/85 mt-1">
+                            Java/Kotlin Android SDK &amp; React Native Persistence
+                        </p>
+                        <p class="text-ivory/75 text-sm leading-relaxed mt-3.5">
+                            End-to-end native Android applications (<strong class="text-ivory">Java/Kotlin</strong>) and resilient <strong class="text-ivory">React Native + Couchbase Lite</strong> offline CRUD persistence engineered during Infosys Power Programmer simulations.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold-400/20 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-ivory/60">Android SDK &bull; Couchbase</span>
+                        <span class="font-cyber text-[11px] uppercase tracking-wider text-gold-300 flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                            Open Spec <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION IV: GLOBAL CHARTERED & ENGINEERING SOCIETY MEMBERSHIPS (WITH WEB LOGOS) -->
+        <section id="memberships" data-stage="4" class="py-24 reveal-section">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block mb-2">Section 04 // International Professional Affiliations &amp; Registry IDs</span>
+                <h2 class="font-royal font-bold text-3xl sm:text-5xl text-ivory-silk">Global Chartered &amp; Engineering Societies</h2>
+                <p class="font-editorial italic text-xl text-gold-200/85 mt-2">
+                    Verified active standing across 7 premier international mechanical, professional, corrosion, and physics bodies.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- 1. ASME -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/asme.org" onerror="this.style.display='none'" alt="ASME Logo" class="org-logo-badge">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">ASME</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">SINCE 2022</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-base text-ivory">American Society of Mechanical Engineers</h3>
+                        <p class="text-xs text-ivory/75 mt-2">Elected Student Member &bull; Global Mechanical Engineering Standards</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        STATUS: ACTIVE MEMBER
+                    </div>
+                </div>
+
+                <!-- 2. NSPE -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/nspe.org" onerror="this.style.display='none'" alt="NSPE Logo" class="org-logo-badge">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">NSPE</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">SINCE 2024</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-base text-ivory">National Society of Professional Engineers</h3>
+                        <p class="text-xs text-ivory/75 mt-2">Upholding the NSPE Code of Ethics &amp; Professional Licensure Track</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        VALID THROUGH: JUL 31, 2029
+                    </div>
+                </div>
+
+                <!-- 3. CSME -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/csme-scgm.ca" onerror="this.style.display='none'" alt="CSME Logo" class="org-logo-badge">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">CSME</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">SINCE FEB 2024</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-base text-ivory">Canadian Society for Mechanical Engineering</h3>
+                        <p class="text-xs text-ivory/75 mt-2">Recognized Student Member (SCSME) by the Board of Directors</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        REGISTRY ID: #220220229
+                    </div>
+                </div>
+
+                <!-- 4. ICorr UK -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/icorr.org" onerror="this.style.display='none'" alt="ICorr UK Logo" class="org-logo-badge">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">ICorr</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">SINCE JAN 2025</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-base text-ivory">Institute of Corrosion (Northampton, UK)</h3>
+                        <p class="text-xs text-ivory/75 mt-2">Student Member &bull; Materials Degradation &amp; Pathway to MICorr</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        MEMBER NO: #208165
+                    </div>
+                </div>
+
+                <!-- 5. IAENG -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between sm:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/iaeng.org" onerror="this.style.display='none'" alt="IAENG Logo" class="org-logo-badge">
+                                <span class="px-3 py-1 rounded-xl bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">IAENG (HONG KONG)</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">SINCE AUG 2022</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-lg text-ivory">International Association of Engineers</h3>
+                        <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                            Admitted across 5 specialized divisions: <strong class="text-gold-200">Society of Artificial Intelligence</strong>, <strong class="text-gold-200">Mechanical Engineering</strong>, <strong class="text-gold-200">Electrical Engineering</strong>, <strong class="text-gold-200">Chemical Engineering</strong>, and <strong class="text-gold-200">Scientific Computing</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        IAENG MEMBER NUMBER: #316697
+                    </div>
+                </div>
+
+                <!-- 6. IFERP -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/iferp.in" onerror="this.style.display='none'" alt="IFERP Logo" class="org-logo-badge">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">IFERP</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">PROFESSIONAL</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-base text-ivory">Institute For Engineering Research &amp; Publication</h3>
+                        <p class="text-xs text-ivory/75 mt-2">Professional Member &bull; Peer Research &amp; Conference Network</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        ID: PROF-39613794
+                    </div>
+                </div>
+
+                <!-- 7. SPS -->
+                <div class="royal-card interactive-click rounded-3xl p-6 border border-gold-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="https://logo.clearbit.com/spsnational.org" onerror="this.style.display='none'" alt="SPS Logo" class="org-logo-badge">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold-400/15 border border-gold-400/35 text-gold-300 font-cyber font-bold text-xs">SPS</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-plasma-300">PHYSICS</span>
+                        </div>
+                        <h3 class="font-royal font-bold text-base text-ivory">Society of Physics Students</h3>
+                        <p class="text-xs text-ivory/75 mt-2">Student Member &bull; Applied Physics &amp; Space Systems Inquiry</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gold-400/15 font-mono text-[11px] text-gold-300">
+                        MEMBERSHIP #: 73131011
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION V: INTERACTIVE VAULT OF GLOBAL CERTIFICATIONS & FORTUNE 500 SIMULATIONS -->
+        <section id="vault" data-stage="4" class="py-24 reveal-section">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-5">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block mb-2">Section 05 // Verified Archive &amp; Industry Simulations</span>
+                    <h2 class="font-royal font-bold text-3xl sm:text-5xl text-ivory-silk">Certifications &amp; Fortune 500 Vault</h2>
+                    <p class="font-editorial italic text-xl text-gold-200/85 mt-2">
+                        Filterable registry of NASA JPL honors, Ivy League/tier-1 university specializations, cloud credentials, and 8 global job simulations.
+                    </p>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap gap-2" id="vault-filters">
+                    <button data-vault-filter="all" class="vault-filter-btn interactive-click px-3.5 py-2 rounded-xl bg-gold-400 text-imperial-950 font-cyber text-[11px] font-bold uppercase transition-all">All (19)</button>
+                    <button data-vault-filter="engineering" class="vault-filter-btn interactive-click px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/85 font-cyber text-[11px] uppercase transition-all">Engineering &amp; Robotics</button>
+                    <button data-vault-filter="cloud" class="vault-filter-btn interactive-click px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/85 font-cyber text-[11px] uppercase transition-all">Cloud, AI &amp; Code</button>
+                    <button data-vault-filter="finance" class="vault-filter-btn interactive-click px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/85 font-cyber text-[11px] uppercase transition-all">Finance &amp; Strategy</button>
+                    <button data-vault-filter="honors" class="vault-filter-btn interactive-click px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-ivory/85 font-cyber text-[11px] uppercase transition-all">Honors &amp; Medical</button>
+                </div>
+            </div>
+
+            <!-- Vault Grid (With Web Organization Logos) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="vault-grid">
+                <!-- NASA JPL -->
+                <div data-vault-cat="engineering honors" class="vault-card interactive-click royal-card rounded-2xl p-6 border border-gold-400/35">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-plasma-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/nasa.gov" onerror="this.style.display='none'" alt="NASA Logo" class="org-logo-badge">
+                            <span>NASA Jet Propulsion Lab</span>
+                        </div>
+                        <span>2019 &ndash; 2020</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">NASA JPL &mdash; Scientist for a Day</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Recognized by NASA&rsquo;s <strong class="text-gold-200">Nuclear Space Power Office</strong> for outer solar system moon research (<strong class="text-ivory">Miranda, Triton, Charon</strong>) and radioisotope power systems.
+                    </p>
+                </div>
+
+                <!-- University of Pennsylvania: Aerial Robotics -->
+                <div data-vault-cat="engineering" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/upenn.edu" onerror="this.style.display='none'" alt="UPenn Logo" class="org-logo-badge">
+                            <span>Univ. of Pennsylvania</span>
+                        </div>
+                        <span>APR 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Robotics: Aerial Robotics</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Authorized by Penn Engineering (Prof. Vijay Kumar); quadrotor dynamics, 3D trajectory planning, and nonlinear flight control. <span class="font-mono text-plasma-300">Verify: 4J2GVXX3TF23</span>
+                    </p>
+                </div>
+
+                <!-- University of Toronto: Self-Driving Cars -->
+                <div data-vault-cat="engineering" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/utoronto.ca" onerror="this.style.display='none'" alt="UToronto Logo" class="org-logo-badge">
+                            <span>University of Toronto</span>
+                        </div>
+                        <span>APR 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Introduction to Self-Driving Cars</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Kinematic/dynamic vehicle modeling, longitudinal &amp; lateral PID/MPC control, and autonomous state estimation. <span class="font-mono text-plasma-300">Verify: SY2EC99Z6M2S</span>
+                    </p>
+                </div>
+
+                <!-- University of Michigan: Thermodynamics -->
+                <div data-vault-cat="engineering" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/umich.edu" onerror="this.style.display='none'" alt="UMich Logo" class="org-logo-badge">
+                            <span>University of Michigan</span>
+                        </div>
+                        <span>APR 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Introduction to Thermodynamics</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        <em>Transferring Energy from Here to There</em> &mdash; Control volumes, first/second laws of thermodynamics, and thermal power cycles. <span class="font-mono text-plasma-300">Verify: ETHS2H6HX43F</span>
+                    </p>
+                </div>
+
+                <!-- Autodesk 4-Course Specialization -->
+                <div data-vault-cat="engineering" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/autodesk.com" onerror="this.style.display='none'" alt="Autodesk Logo" class="org-logo-badge">
+                            <span>Autodesk (4 Courses)</span>
+                        </div>
+                        <span>APR 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Autodesk CAD/CAM/CAE for Mechanical Eng.</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        4-course mastery in <strong class="text-gold-200">Fusion 360</strong>: parametric modeling, FEA stress simulation, CAM toolpaths, and DFM. <span class="font-mono text-plasma-300">Verify: MEFAKYHPWZCL</span>
+                    </p>
+                </div>
+
+                <!-- AutoCAD 2021 Grade A -->
+                <div data-vault-cat="engineering" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/autodesk.com" onerror="this.style.display='none'" alt="AutoCAD Logo" class="org-logo-badge">
+                            <span>Soft-Touch CAD/CAM/CAE</span>
+                        </div>
+                        <span>GRADE A &bull; 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">AutoCAD 2021 Certified (Grade A)</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Certified with <strong class="text-gold-200">Grade A</strong> in 2D/3D engineering drafting, geometric dimensioning, and industrial assembly blueprints.
+                    </p>
+                </div>
+
+                <!-- Oracle OCI AI -->
+                <div data-vault-cat="cloud" class="vault-card interactive-click royal-card rounded-2xl p-6 border border-plasma-400/35">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-plasma-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/oracle.com" onerror="this.style.display='none'" alt="Oracle Logo" class="org-logo-badge">
+                            <span>Oracle University</span>
+                        </div>
+                        <span>SCORE: 93.3%</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Oracle OCI 2023 AI Foundations Associate</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Passed Exam 1Z0-1122-23 with <strong class="text-gold-200">93.3%</strong> (Aug 2024). Deep learning, LLMs, and OCI AI services. <span class="font-mono text-plasma-300">ID: 313076921OCI23AIFCA</span>
+                    </p>
+                </div>
+
+                <!-- AWS 13 Cloud Modules -->
+                <div data-vault-cat="cloud" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/aws.amazon.com" onerror="this.style.display='none'" alt="AWS Logo" class="org-logo-badge">
+                            <span>AWS Training</span>
+                        </div>
+                        <span>13 MODULES</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">AWS Cloud, IoT &amp; Machine Learning</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Completed 13 certified modules covering <strong class="text-ivory">EC2, Auto Scaling, Fargate, VPC, IAM, API Gateway, SQS, AWS IoT, FreeRTOS</strong>, and <strong class="text-ivory">AWS ML</strong>.
+                    </p>
+                </div>
+
+                <!-- Infosys Power Programmer Simulation -->
+                <div data-vault-cat="cloud" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/infosys.com" onerror="this.style.display='none'" alt="Infosys Logo" class="org-logo-badge">
+                            <span>Infosys Simulation</span>
+                        </div>
+                        <span>APR 2022</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Power Programmer Job Simulation</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Engineered local <strong class="text-gold-200">Couchbase Lite</strong> database integration inside a <strong class="text-ivory">React Native</strong> application for offline CRUD persistence.
+                    </p>
+                </div>
+
+                <!-- Mastercard Cybersecurity Simulation -->
+                <div data-vault-cat="cloud" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/mastercard.com" onerror="this.style.display='none'" alt="Mastercard Logo" class="org-logo-badge">
+                            <span>Mastercard &amp; NY CEO</span>
+                        </div>
+                        <span>MAR &ndash; APR 2022</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Cybersecurity Virtual Experience</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Designed enterprise phishing-simulation exercises and analyzed behavioral telemetry to remediate social-engineering vulnerabilities.
+                    </p>
+                </div>
+
+                <!-- C Programming & AE Certified Ethical Hacker -->
+                <div data-vault-cat="cloud" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <span>Info Planet &amp; Academy Europe</span>
+                        <span>2022 &ndash; 2023</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">C Programming &amp; Certified Ethical Hacker</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Certified Professional in <strong class="text-ivory">C Programming</strong> (Info Planet, Mar 2023) &amp; <strong class="text-ivory">Certified Ethical Hacker</strong> Certificate Program (AEU, Jul 2022).
+                    </p>
+                </div>
+
+                <!-- Fidelity International Simulation -->
+                <div data-vault-cat="finance" class="vault-card interactive-click royal-card rounded-2xl p-6 border border-gold-400/35">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/fidelity.com" onerror="this.style.display='none'" alt="Fidelity Logo" class="org-logo-badge">
+                            <span>Fidelity International</span>
+                        </div>
+                        <span>OCT &ndash; NOV 2025</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Investment Management Simulation</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Optimized multi-asset portfolios across equity and fixed-income instruments via quantitative valuation, risk modeling, and client strategy briefs.
+                    </p>
+                </div>
+
+                <!-- J.P. Morgan IB Simulation -->
+                <div data-vault-cat="finance" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/jpmorganchase.com" onerror="this.style.display='none'" alt="J.P. Morgan Logo" class="org-logo-badge">
+                            <span>J.P. Morgan</span>
+                        </div>
+                        <span>MAR 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Investment Banking (M&amp;A) Simulation</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Screened M&amp;A acquisition targets, executed auction workflows, and built DCF, comparable company, and precedent transaction valuations.
+                    </p>
+                </div>
+
+                <!-- Bank of America IB Simulation -->
+                <div data-vault-cat="finance" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/bankofamerica.com" onerror="this.style.display='none'" alt="Bank of America Logo" class="org-logo-badge">
+                            <span>Bank of America</span>
+                        </div>
+                        <span>JUL 2022</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Investment Banking Virtual Experience</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Conducted historical financial performance analysis, SWOT benchmarking, and strategic alternatives financial modeling.
+                    </p>
+                </div>
+
+                <!-- Citi APAC IB & Markets Simulations -->
+                <div data-vault-cat="finance" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/citigroup.com" onerror="this.style.display='none'" alt="Citi Logo" class="org-logo-badge">
+                            <span>Citi (IB &amp; Markets)</span>
+                        </div>
+                        <span>JUL 2021</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Citi APAC Investment Banking &amp; Markets</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Dual completion: <strong class="text-ivory">APAC IB</strong> (peer ROI/margin benchmarking) &amp; <strong class="text-ivory">Sales &amp; Trading</strong> (ML stock-price forecasting &amp; trading-floor briefings).
+                    </p>
+                </div>
+
+                <!-- City of Moreton Bay Simulation -->
+                <div data-vault-cat="finance" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-300 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/moretonbay.qld.gov.au" onerror="this.style.display='none'" alt="Moreton Bay Logo" class="org-logo-badge">
+                            <span>City of Moreton Bay</span>
+                        </div>
+                        <span>FEB &ndash; MAR 2025</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">Entrepreneurship &amp; Innovation Simulation</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Architected a scalable venture MVP roadmap utilizing market sizing analysis and lean-startup validation frameworks.
+                    </p>
+                </div>
+
+                <!-- SEBI - NISM Investor Certification -->
+                <div data-vault-cat="finance" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/nism.ac.in" onerror="this.style.display='none'" alt="NISM SEBI Logo" class="org-logo-badge">
+                            <span>SEBI &bull; NISM Mumbai</span>
+                        </div>
+                        <span>PASS &bull; JUN 2024</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">SEBI &ndash; NISM Investor Certification</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Certified by the <strong class="text-gold-200">National Institute of Securities Markets</strong> in capital market structure and investor fundamentals. <span class="font-mono text-plasma-300">Reg: NISM-202400124933</span>
+                    </p>
+                </div>
+
+                <!-- SaveaLife ACLS Medical Certification -->
+                <div data-vault-cat="honors" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-rose-300 uppercase mb-3">
+                        <span>Postgraduate Institute for Medicine (ACCME)</span>
+                        <span>FEB 2025</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">SaveaLife ACLS Certification 2025</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        Advanced Cardiovascular Life Support accredited for <strong class="text-gold-200">8.00 AMA PRA Category 1 Credits</strong> by the jointly accredited PIM (ACCME/ACPE/ANCC).
+                    </p>
+                </div>
+
+                <!-- Languages, Samsung Design Thinking, HP LIFE & Apple Teacher -->
+                <div data-vault-cat="honors" class="vault-card interactive-click royal-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-gold-400 uppercase mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="https://logo.clearbit.com/samsung.com" onerror="this.style.display='none'" alt="Samsung Logo" class="org-logo-badge">
+                            <span>Samsung, HP &amp; Apple</span>
+                        </div>
+                        <span>2021 &ndash; 2025</span>
+                    </div>
+                    <h3 class="font-royal font-bold text-lg text-ivory">French A1/A2, Samsung CPD &amp; HP LIFE</h3>
+                    <p class="text-xs text-ivory/80 mt-2 leading-relaxed">
+                        <strong class="text-gold-200">French A1 &amp; A2 Certified</strong> (Henry Harvin, Mar 2025); <strong class="text-ivory">Samsung Design Thinking</strong> (CPD Certified); <strong class="text-ivory">HP LIFE</strong> (IT for Business &amp; Social Entrepreneurship); <strong class="text-ivory">Apple Teacher</strong> Recognition.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION VI: TECHNICAL ARSENAL & INTERACTIVE FRONTIER POLL -->
+        <section id="stack" data-stage="5" class="py-24 reveal-section space-y-8">
+            <div class="royal-card rounded-3xl p-8 sm:p-12 border border-gold-400/35">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300 block mb-2">Section 06 // Multidisciplinary Competency Matrix</span>
+                        <h2 class="font-royal font-bold text-3xl sm:text-4xl text-ivory-silk">Technical Arsenal &amp; Capabilities</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="stack-filters">
+                        <button data-filter="all" class="stack-filter-btn interactive-click px-3.5 py-1.5 rounded-xl bg-gold-400 text-imperial-950 font-cyber text-[11px] font-bold uppercase">All Pillars</button>
+                        <button data-filter="cad" class="stack-filter-btn interactive-click px-3.5 py-1.5 rounded-xl bg-white/5 text-ivory/80 hover:text-gold-200 font-cyber text-[11px] uppercase">CAD &amp; Robotics</button>
+                        <button data-filter="compute" class="stack-filter-btn interactive-click px-3.5 py-1.5 rounded-xl bg-white/5 text-ivory/80 hover:text-plasma-300 font-cyber text-[11px] uppercase">Cloud, AI &amp; Finance</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="stack-grid">
+                    <!-- Pillar 1: CAD/CAM/CAE & Engineering -->
+                    <div data-category="cad" class="stack-item p-6 rounded-2xl bg-imperial-950/90 border border-gold-400/25 hover:border-gold-400/55 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-5 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-compass-drafting text-xl"></i>
+                        </div>
+                        <h3 class="font-royal font-bold text-lg text-ivory">CAD/CAM/CAE &amp; Engineering</h3>
+                        <p class="font-mono text-xs text-plasma-300 mt-1">Design, FEA &amp; Thermo-Fluidics</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">AutoCAD &amp; AutoLISP</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">Fusion 360</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">SOLIDWORKS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">ANSYS FEA</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">Thermodynamics</span>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2: Robotics & Embedded Systems -->
+                    <div data-category="cad" class="stack-item p-6 rounded-2xl bg-imperial-950/90 border border-gold-400/25 hover:border-gold-400/55 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-5 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-robot text-xl"></i>
+                        </div>
+                        <h3 class="font-royal font-bold text-lg text-ivory">Robotics &amp; Embedded</h3>
+                        <p class="font-mono text-xs text-plasma-300 mt-1">Autonomy &amp; Control Kinematics</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">ROS (Robot OS)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">Aerial Robotics</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">Autonomous Kinematics</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">C Programming</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-gold-400/15 font-mono text-[11px] text-ivory/90">RPA</span>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3: Software, Cloud & AI -->
+                    <div data-category="compute" class="stack-item p-6 rounded-2xl bg-imperial-950/90 border border-plasma-400/25 hover:border-plasma-400/55 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-plasma-400/10 border border-plasma-400/30 flex items-center justify-center text-plasma-300 mb-5 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-cloud-bolt text-xl"></i>
+                        </div>
+                        <h3 class="font-royal font-bold text-lg text-ivory">Software, Cloud &amp; AI</h3>
+                        <p class="font-mono text-xs text-plasma-300 mt-1">Full-Stack &amp; Distributed Infrastructure</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">Python &amp; ML</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">Java/Kotlin Android</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">React Native + Couchbase</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">AWS (EC2/VPC/IAM/IoT)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">Oracle OCI AI</span>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 4: Quantitative Finance & Strategy -->
+                    <div data-category="compute" class="stack-item p-6 rounded-2xl bg-imperial-950/90 border border-plasma-400/25 hover:border-plasma-400/55 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-plasma-400/10 border border-plasma-400/30 flex items-center justify-center text-plasma-300 mb-5 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-chart-line text-xl"></i>
+                        </div>
+                        <h3 class="font-royal font-bold text-lg text-ivory">Quantitative Finance &amp; Strategy</h3>
+                        <p class="font-mono text-xs text-plasma-300 mt-1">Valuation, M&amp;A &amp; Governance</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">Valuation &amp; DCF</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">M&amp;A Modeling</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">Risk Assessment</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">SWOT &amp; Benchmarking</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 border border-plasma-400/15 font-mono text-[11px] text-ivory/90">Quality Systems &amp; LaTeX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Engineering & Frontier Telemetry Poll -->
+            <div class="royal-card rounded-3xl p-7 sm:p-9 border border-plasma-400/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-plasma-300">LIVE CONSENSUS TELEMETRY // CAST YOUR VOTE</span>
+                        <h3 class="font-royal font-bold text-xl sm:text-2xl text-ivory mt-1">
+                            Which Deep-Tech Frontier Will Redefine 2030?
+                        </h3>
+                    </div>
+                    <span id="poll-total-label" class="font-mono text-xs text-gold-300 px-3.5 py-1.5 rounded-xl bg-imperial-950/90 border border-gold-400/25">
+                        148 FELLOWS VOTED
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="frontier-poll-options">
+                    <button onclick="castFrontierVote(0)" class="poll-option interactive-click text-left p-4 rounded-2xl bg-imperial-950/90 hover:bg-gold-400/10 border border-gold-400/25 transition-all relative overflow-hidden">
+                        <div id="poll-bar-0" class="absolute inset-y-0 left-0 bg-gradient-to-r from-gold-400/25 to-plasma-400/15 transition-all duration-700" style="width: 38%"></div>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="font-royal font-semibold text-sm text-ivory">Zero-Silicon Thermo-Fluidic Swarm Robotics</span>
+                            <span id="poll-pct-0" class="font-cyber text-xs text-gold-300 font-bold">38%</span>
+                        </div>
+                    </button>
+
+                    <button onclick="castFrontierVote(1)" class="poll-option interactive-click text-left p-4 rounded-2xl bg-imperial-950/90 hover:bg-gold-400/10 border border-gold-400/25 transition-all relative overflow-hidden">
+                        <div id="poll-bar-1" class="absolute inset-y-0 left-0 bg-gradient-to-r from-gold-400/25 to-plasma-400/15 transition-all duration-700" style="width: 29%"></div>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="font-royal font-semibold text-sm text-ivory">Magneto-Elastic Bistable Compliant Actuators</span>
+                            <span id="poll-pct-1" class="font-cyber text-xs text-gold-300 font-bold">29%</span>
+                        </div>
+                    </button>
+
+                    <button onclick="castFrontierVote(2)" class="poll-option interactive-click text-left p-4 rounded-2xl bg-imperial-950/90 hover:bg-gold-400/10 border border-gold-400/25 transition-all relative overflow-hidden">
+                        <div id="poll-bar-2" class="absolute inset-y-0 left-0 bg-gradient-to-r from-gold-400/25 to-plasma-400/15 transition-all duration-700" style="width: 21%"></div>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="font-royal font-semibold text-sm text-ivory">RTG Nuclear Energy-Autonomous Space Swarms</span>
+                            <span id="poll-pct-2" class="font-cyber text-xs text-gold-300 font-bold">21%</span>
+                        </div>
+                    </button>
+
+                    <button onclick="castFrontierVote(3)" class="poll-option interactive-click text-left p-4 rounded-2xl bg-imperial-950/90 hover:bg-gold-400/10 border border-gold-400/25 transition-all relative overflow-hidden">
+                        <div id="poll-bar-3" class="absolute inset-y-0 left-0 bg-gradient-to-r from-gold-400/25 to-plasma-400/15 transition-all duration-700" style="width: 12%"></div>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="font-royal font-semibold text-sm text-ivory">AI-Driven Quantitative Alpha &amp; M&amp;A Modeling</span>
+                            <span id="poll-pct-3" class="font-cyber text-xs text-gold-300 font-bold">12%</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION VII: DIRECT EXECUTIVE CONTACT & CORRESPONDENCE -->
+        <section id="correspondence" data-stage="5" class="py-24 pb-32 reveal-section">
+            <div class="royal-card rounded-3xl p-8 sm:p-12 border border-gold-400/40 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="font-mono text-xs uppercase tracking-[0.24em] text-plasma-300">Section 07 // Direct Executive Transmission</span>
+                        <h2 class="font-royal font-bold text-3xl sm:text-4xl text-ivory-silk">
+                            Executive Correspondence
+                        </h2>
+                        <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                            Direct encrypted channel for graduate engineering &amp; R&amp;D roles (ABB, Siemens, L&amp;T, deep-tech robotics), quantitative analyst mandates, patent collaborations, and academic research inquiries.
+                        </p>
+
+                        <!-- Interactive Contact Cards (Phone Number Removed, LinkedIn Updated) -->
+                        <div class="space-y-3 pt-1 text-sm">
+                            <div class="p-3.5 rounded-2xl bg-imperial-950/90 border border-gold-400/25 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-plasma-300">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[10px] text-gold-400 uppercase">Direct Email</div>
+                                        <div class="text-ivory font-mono text-xs">neelkale21@gmail.com</div>
+                                    </div>
+                                </div>
+                                <button onclick="copyField('neelkale21@gmail.com', 'Email Address')" class="interactive-click px-3 py-1.5 rounded-lg bg-gold-400/15 hover:bg-gold-400/30 text-gold-200 font-cyber text-[10px] uppercase transition-all">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <a href="https://www.linkedin.com/in/neelkale" target="_blank" rel="noopener noreferrer" class="interactive-click p-3.5 rounded-2xl bg-imperial-950/90 border border-gold-400/25 hover:border-plasma-400/60 flex items-center justify-between gap-3 transition-all">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-plasma-400/10 border border-plasma-400/30 flex items-center justify-center text-plasma-300">
+                                        <i class="fa-brands fa-linkedin-in"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[10px] text-plasma-300 uppercase">LinkedIn Profile</div>
+                                        <div class="text-ivory font-mono text-xs">www.linkedin.com/in/neelkale</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-plasma-300 text-xs"></i>
+                            </a>
+
+                            <div class="p-3.5 rounded-2xl bg-imperial-950/90 border border-gold-400/25 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="font-mono text-[10px] text-gold-400 uppercase">Headquarters</div>
+                                    <div class="text-ivory text-xs">Jalgaon, Maharashtra, India</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-1">
+                            <button onclick="copyExecutiveDossier()" class="interactive-click w-full justify-center px-5 py-3 rounded-2xl bg-gold-400/10 hover:bg-gold-400/20 border border-gold-400/40 font-cyber text-[11px] uppercase tracking-wider text-gold-200 flex items-center gap-2.5 transition-all">
+                                <i class="fa-regular fa-copy text-plasma-300"></i>
+                                <span>Copy Complete CV &amp; Registry Summary</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Correspondence Dispatch Form (Includes "Others" Option) -->
+                    <div class="lg:col-span-7">
+                        <form id="executive-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block font-mono text-[11px] uppercase tracking-wider text-gold-300 mb-1.5">Sender Name / Organization</label>
+                                    <input type="text" required placeholder="e.g., R&D Lead, Siemens / ABB" class="w-full px-4 py-3 rounded-xl bg-imperial-950/95 border border-gold-400/25 text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-[11px] uppercase tracking-wider text-gold-300 mb-1.5">Return Email</label>
+                                    <input type="email" required placeholder="colleague@organization.com" class="w-full px-4 py-3 rounded-xl bg-imperial-950/95 border border-gold-400/25 text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-gold-300 mb-1.5">Inquiry Classification</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-imperial-950/95 border border-gold-400/25 text-ivory focus:outline-none focus:border-gold-400 transition-colors text-sm">
+                                    <option value="engineering">Graduate Engineering / Industrial Automation / R&amp;D Role</option>
+                                    <option value="quant">Quantitative Finance / Investment Banking / Strategy Role</option>
+                                    <option value="patent">Patent Licensing / Robotics &amp; Thermo-Fluidic Research</option>
+                                    <option value="governance">MESA / Keynote / Academic Symposium Invitation</option>
+                                    <option value="others">Others</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-gold-300 mb-1.5">Memorandum Brief</label>
+                                <textarea rows="4" required placeholder="Specify role mandate, research collaboration, or technical inquiry..." class="w-full px-4 py-3 rounded-xl bg-imperial-950/95 border border-gold-400/25 text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400 transition-colors text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-sovereign interactive-click w-full py-4 rounded-2xl font-cyber text-xs uppercase tracking-widest flex items-center justify-center gap-3">
+                                <span>Transmit Official Memorandum</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Royal-Futuristic Footer with Profile Buttons & All Rights Reserved -->
+    <footer class="relative z-10 border-t border-gold-400/25 bg-imperial-950/40 backdrop-blur-md pt-10 pb-24 sm:pb-12 px-4 sm:px-8 reveal-section transition-colors duration-1000">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <!-- Profile Action Buttons Row -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-gold-400/15">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-plasma-300 block">Academic &amp; Social Profiles</span>
+                    <span class="font-royal font-bold text-base sm:text-sm text-ivory">Connect &amp; Verify Publications</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+                    <!-- ResearchGate Button -->
+                    <a href="https://www.researchgate.net/profile/Neel-Kale-3" target="_blank" rel="noopener noreferrer" class="interactive-click royal-card px-3.5 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-gold-400/35 hover:border-gold-300 flex items-center justify-center sm:justify-start gap-2.5 text-xs font-cyber text-ivory hover:text-gold-200 transition-all group">
+                        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-gold-400/25 to-plasma-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.056.09-.133.042-.233a3.635 3.635 0 0 0-.47-.786 3.091 3.091 0 0 0-.695-.633 3.218 3.218 0 0 0-.92-.438A3.83 3.83 0 0 0 19.586 0zM8.217 5.83c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">ResearchGate</span>
+                    </a>
+
+                    <!-- Google Scholar Button -->
+                    <a href="https://scholar.google.com/citations?user=biXpztUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="interactive-click royal-card px-3.5 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-gold-400/35 hover:border-plasma-300 flex items-center justify-center sm:justify-start gap-2.5 text-xs font-cyber text-ivory hover:text-plasma-300 transition-all group">
+                        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-plasma-400/25 to-gold-400/20 border border-plasma-400/40 flex items-center justify-center text-plasma-300 shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Google Scholar</span>
+                    </a>
+
+                    <!-- Instagram Button -->
+                    <a href="https://www.instagram.com/_neel_kale_21/" target="_blank" rel="noopener noreferrer" class="interactive-click royal-card px-3.5 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-gold-400/35 hover:border-gold-300 flex items-center justify-center sm:justify-start gap-2.5 text-xs font-cyber text-ivory hover:text-gold-200 transition-all group">
+                        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-gold-400/25 to-plasma-400/20 border border-gold-400/40 flex items-center justify-center text-gold-300 shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-brands fa-instagram text-xs"></i>
+                        </span>
+                        <span class="truncate">Instagram</span>
+                    </a>
+
+                    <!-- LinkedIn Button -->
+                    <a href="https://www.linkedin.com/in/neelkale" target="_blank" rel="noopener noreferrer" class="interactive-click royal-card px-3.5 sm:px-4 py-3 sm:py-2.5 rounded-xl border border-gold-400/35 hover:border-plasma-300 flex items-center justify-center sm:justify-start gap-2.5 text-xs font-cyber text-ivory hover:text-plasma-300 transition-all group">
+                        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-plasma-400/25 to-gold-400/20 border border-plasma-400/40 flex items-center justify-center text-plasma-300 shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-brands fa-linkedin-in text-xs"></i>
+                        </span>
+                        <span class="truncate">LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright & Quick Return Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ivory/65 text-center sm:text-left">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-crown text-gold-400"></i>
+                    <span>&copy; 2026 NEEL PARAG KALE &bull; All Rights Reserved</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-5">
+                    <a href="#hero" class="text-plasma-300 hover:text-gold-300 transition-colors">BACK TO TOP &uarr;</a>
+                    <span class="text-gold-300">neelkale21@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Command Palette Modal (⌘K / Ctrl+K) -->
+    <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 p-4 bg-imperial-950/85 backdrop-blur-xl">
+        <div class="royal-card rounded-3xl max-w-xl w-full border border-gold-400/45 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-gold-400/20 flex items-center gap-3">
+                <i class="fa-solid fa-terminal text-plasma-300"></i>
+                <input id="cmd-input" type="text" placeholder="Type a command (e.g., About, Patent, MESA, Oracle, Pulse, Contact)..." class="w-full bg-transparent text-sm font-mono text-ivory placeholder-ivory/40 focus:outline-none">
+                <button onclick="closeCommandPalette()" class="px-2 py-1 rounded bg-white/10 font-mono text-[10px] text-ivory/70">ESC</button>
+            </div>
+            <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1 font-mono text-xs">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Dossier Modal -->
+    <div id="dossier-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-imperial-950/85 backdrop-blur-xl">
+        <div id="dossier-modal-card" class="royal-card rounded-3xl max-w-2xl w-full p-7 sm:p-9 border border-gold-400/50 relative shadow-2xl transform scale-95 transition-transform duration-300">
+            <button onclick="closeDossierModal()" aria-label="Close Modal" class="interactive-click absolute top-6 right-6 w-10 h-10 rounded-xl bg-white/5 hover:bg-gold-400/20 border border-gold-400/30 flex items-center justify-center text-gold-200">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-badge" class="px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/45 text-gold-200 font-mono text-xs"></span>
+            <h3 id="modal-title" class="font-royal font-bold text-2xl sm:text-3xl text-royal-gold mt-4 leading-snug"></h3>
+            <p id="modal-subtitle" class="font-editorial italic text-lg text-gold-200/85 mt-1"></p>
+            <div id="modal-body" class="mt-5 space-y-4 text-sm sm:text-base text-ivory/85 leading-relaxed"></div>
+            <div class="mt-7 pt-5 border-t border-gold-400/20 flex justify-end">
+                <button onclick="closeDossierModal()" class="btn-sovereign interactive-click px-6 py-2.5 rounded-xl font-cyber text-xs uppercase">
+                    Close Archival Plate
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 0. HARMONIC WEB AUDIO SYNTHESIZER (NO EXTERNAL FILES)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playHarmonicChime(freq = 528, duration = 0.22) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
+
+                gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Ignore audio autoplay block gracefully
+            }
+        }
+
+        document.getElementById('hud-sound-btn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('hud-sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-ivory/40';
+            if (soundEnabled) playHarmonicChime(660, 0.25);
+            showToast('Audio Telemetry', soundEnabled ? 'Harmonic interface chimes enabled.' : 'Interface audio muted.');
+        });
+
+        // Retractable / Minimizable 3D HUD Panel Controls
+        const hudPanel = document.getElementById('hud-panel');
+        const hudMinimizeBtn = document.getElementById('hud-minimize-btn');
+        const hudRestoreBtn = document.getElementById('hud-restore-btn');
+
+        if (hudMinimizeBtn && hudRestoreBtn && hudPanel) {
+            hudMinimizeBtn.addEventListener('click', () => {
+                playHarmonicChime(440, 0.16);
+                hudPanel.classList.add('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+                hudRestoreBtn.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+            });
+
+            hudRestoreBtn.addEventListener('click', () => {
+                playHarmonicChime(587.33, 0.18);
+                hudRestoreBtn.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+                hudPanel.classList.remove('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+            });
+        }
+
+        // ==========================================
+        // 1. THREE.JS SOVEREIGN CYBER-ASTROLABE & ROTATIONAL ANIMATIONS
+        // ==========================================
+        let triggerPlasmaPulseFn = null;
+
+        function initImperialAstrolabe() {
+            if (typeof THREE === 'undefined') {
+                console.warn('Three.js CDN unavailable; running in 2D Cyber-Imperial mode.');
+                return;
+            }
+
+            try {
+                const canvas = document.getElementById('bg-canvas');
+                const scene = new THREE.Scene();
+                scene.fog = new THREE.FogExp2(0x060911, 0.024);
+
+                const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.set(0, 0, 15.5);
+
+                const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.15;
+
+                // Balanced Studio Royal Lighting Rig
+                const ambientLight = new THREE.AmbientLight(0x162038, 1.8);
+                scene.add(ambientLight);
+
+                const keyGoldLight = new THREE.PointLight(0xEFE2B2, 3.4, 48);
+                keyGoldLight.position.set(9, 8, 9);
+                scene.add(keyGoldLight);
+
+                const warmAmberLight = new THREE.PointLight(0xC9A441, 2.8, 42);
+                warmAmberLight.position.set(-8, -6, 7);
+                scene.add(warmAmberLight);
+
+                const plasmaCoreLight = new THREE.PointLight(0x6B9AC4, 2.4, 26);
+                plasmaCoreLight.position.set(0, 0, 2);
+                scene.add(plasmaCoreLight);
+
+                const rimLight = new THREE.DirectionalLight(0xFAF3DC, 1.4);
+                rimLight.position.set(-4, 12, -10);
+                scene.add(rimLight);
+
+                // Master Astrolabe Sculpture Group
+                const astrolabeGroup = new THREE.Group();
+                scene.add(astrolabeGroup);
+
+                // Balanced Champagne Gold & Slate-Blue Materials
+                const gold24kMat = new THREE.MeshStandardMaterial({
+                    color: 0xC9A441,
+                    emissive: 0x2E1D04,
+                    emissiveIntensity: 0.22,
+                    metalness: 0.92,
+                    roughness: 0.18,
+                });
+
+                const champagneGoldMat = new THREE.MeshStandardMaterial({
+                    color: 0xEFE2B2,
+                    metalness: 0.88,
+                    roughness: 0.22,
+                });
+
+                const brushedTitaniumMat = new THREE.MeshStandardMaterial({
+                    color: 0x101829,
+                    metalness: 0.84,
+                    roughness: 0.3,
+                });
+
+                const plasmaEnergyMat = new THREE.MeshStandardMaterial({
+                    color: 0x6B9AC4,
+                    emissive: 0x2C5282,
+                    emissiveIntensity: 0.72,
+                    metalness: 0.2,
+                    roughness: 0.15,
+                    transparent: true,
+                    opacity: 0.88
+                });
+
+                const holoWireMat = new THREE.MeshBasicMaterial({
+                    color: 0x6B9AC4,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.36
+                });
+
+                // Helper: Precision Mechanical Gear Ring
+                function createPrecisionGear(radius, tubeThickness, teethCount, toothSize, material) {
+                    const gearGroup = new THREE.Group();
+                    const rimGeo = new THREE.TorusGeometry(radius, tubeThickness, 16, 96);
+                    const rimMesh = new THREE.Mesh(rimGeo, material);
+                    gearGroup.add(rimMesh);
+
+                    const toothGeo = new THREE.BoxGeometry(toothSize, toothSize * 1.45, tubeThickness * 1.7);
+                    for (let i = 0; i < teethCount; i++) {
+                        const angle = (i / teethCount) * Math.PI * 2;
+                        const tooth = new THREE.Mesh(toothGeo, material);
+                        tooth.position.set(
+                            Math.cos(angle) * (radius + tubeThickness * 0.85),
+                            Math.sin(angle) * (radius + tubeThickness * 0.85),
+                            0
+                        );
+                        tooth.rotation.z = angle + Math.PI / 2;
+                        gearGroup.add(tooth);
+                    }
+                    return gearGroup;
+                }
+
+                // 1. Outer Calibrated Meridian Ring + 72 Degree Ticks + Orbital Track
+                const outerArmillary = new THREE.Group();
+                const outerBand = new THREE.Mesh(new THREE.TorusGeometry(4.55, 0.065, 24, 140), gold24kMat);
+                outerArmillary.add(outerBand);
+
+                const plasmaOuterTrack = new THREE.Mesh(new THREE.TorusGeometry(4.82, 0.018, 12, 140), plasmaEnergyMat);
+                outerArmillary.add(plasmaOuterTrack);
+
+                const tickGeo = new THREE.BoxGeometry(0.035, 0.22, 0.05);
+                for (let i = 0; i < 72; i++) {
+                    const angle = (i / 72) * Math.PI * 2;
+                    const isCardinal = i % 6 === 0;
+                    const tick = new THREE.Mesh(
+                        isCardinal ? new THREE.BoxGeometry(0.06, 0.36, 0.08) : tickGeo,
+                        isCardinal ? plasmaEnergyMat : gold24kMat
+                    );
+                    const r = 4.68;
+                    tick.position.set(Math.cos(angle) * r, Math.sin(angle) * r, 0);
+                    tick.rotation.z = angle + Math.PI / 2;
+                    outerArmillary.add(tick);
+                }
+                astrolabeGroup.add(outerArmillary);
+
+                // 2. Second Gimbal: Titanium & Gold Horological Gear Ring + 4 Planetary Pinions
+                const middleGimbal = new THREE.Group();
+                const midTitaniumRing = new THREE.Mesh(new THREE.TorusGeometry(3.75, 0.095, 24, 120), brushedTitaniumMat);
+                middleGimbal.add(midTitaniumRing);
+
+                const mainChronoGear = createPrecisionGear(3.45, 0.055, 48, 0.13, gold24kMat);
+                middleGimbal.add(mainChronoGear);
+
+                const pinionGears = [];
+                for (let i = 0; i < 4; i++) {
+                    const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+                    const pinion = createPrecisionGear(0.52, 0.035, 14, 0.08, champagneGoldMat);
+                    pinion.position.set(Math.cos(angle) * 2.85, Math.sin(angle) * 2.85, 0.08);
+                    middleGimbal.add(pinion);
+                    pinionGears.push(pinion);
+                }
+                astrolabeGroup.add(middleGimbal);
+
+                // 3. Third Gimbal: Tilted Ecliptic Meridian Ring + Satellite Nodes
+                const eclipticGimbal = new THREE.Group();
+                const eclipticRing = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.05, 20, 100), champagneGoldMat);
+                eclipticGimbal.add(eclipticRing);
+
+                const nodeGeo = new THREE.OctahedronGeometry(0.14, 0);
+                for (let i = 0; i < 8; i++) {
+                    const a = (i / 8) * Math.PI * 2;
+                    const jewelNode = new THREE.Mesh(nodeGeo, i % 2 === 0 ? gold24kMat : plasmaEnergyMat);
+                    jewelNode.position.set(Math.cos(a) * 2.55, Math.sin(a) * 2.55, 0);
+                    jewelNode.rotation.z = a;
+                    eclipticGimbal.add(jewelNode);
+                }
+                astrolabeGroup.add(eclipticGimbal);
+
+                // 4. Central Sovereign Sapphire-Gold Core + Shockwave Pulse Ring
+                const coreGroup = new THREE.Group();
+                const coreCage = new THREE.Mesh(
+                    new THREE.IcosahedronGeometry(1.52, 1),
+                    new THREE.MeshBasicMaterial({ color: 0x6B9AC4, wireframe: true, transparent: true, opacity: 0.3 })
+                );
+                coreGroup.add(coreCage);
+
+                const royalCrystalCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 0), plasmaEnergyMat);
+                coreGroup.add(royalCrystalCore);
+
+                const crownEquatorialRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.035, 16, 64), gold24kMat);
+                crownEquatorialRing.rotation.x = Math.PI / 2;
+                coreGroup.add(crownEquatorialRing);
+
+                // Expanding Pulse Shockwave Ring
+                const pulseWaveMat = new THREE.MeshBasicMaterial({
+                    color: 0xEFE2B2,
+                    transparent: true,
+                    opacity: 0.0,
+                    side: THREE.DoubleSide
+                });
+                const pulseWaveMesh = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.15, 64), pulseWaveMat);
+                coreGroup.add(pulseWaveMesh);
+
+                astrolabeGroup.add(coreGroup);
+
+                // 5. Balanced Gold & Slate-Silver Stardust Field
+                const starCount = 480;
+                const starGeo = new THREE.BufferGeometry();
+                const starPos = new Float32Array(starCount * 3);
+                const starCol = new Float32Array(starCount * 3);
+
+                const colGold = new THREE.Color(0xEFE2B2);
+                const colAmber = new THREE.Color(0xC9A441);
+                const colPlasma = new THREE.Color(0x6B9AC4);
+
+                for (let i = 0; i < starCount; i++) {
+                    const radius = 5.4 + Math.random() * 11.5;
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos((Math.random() * 2) - 1);
+
+                    starPos[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+                    starPos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+                    starPos[i * 3 + 2] = radius * Math.cos(phi);
+
+                    const rPick = Math.random();
+                    const chosen = rPick > 0.3 ? (rPick > 0.65 ? colGold : colAmber) : colPlasma;
+                    starCol[i * 3] = chosen.r;
+                    starCol[i * 3 + 1] = chosen.g;
+                    starCol[i * 3 + 2] = chosen.b;
+                }
+                starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+                starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+
+                const starField = new THREE.Points(
+                    starGeo,
+                    new THREE.PointsMaterial({ size: 0.056, vertexColors: true, transparent: true, opacity: 0.78 })
+                );
+                scene.add(starField);
+
+                // ==========================================
+                // 2. INTERACTIVITY, PULSE & SCROLL CHOREOGRAPHY
+                // ==========================================
+                let targetRotX = 0.12;
+                let targetRotY = -0.25;
+                let isDragging = false;
+                let prevX = 0;
+                let prevY = 0;
+                let speedMultiplier = 1.0;
+                let viewMode = 'orbit';
+                let pulseBoost = 0;
+
+                triggerPlasmaPulseFn = function() {
+                    pulseBoost = 2.6;
+                    playHarmonicChime(440, 0.35);
+                    if (typeof gsap !== 'undefined') {
+                        pulseWaveMesh.scale.set(1, 1, 1);
+                        pulseWaveMat.opacity = 0.75;
+                        gsap.to(pulseWaveMesh.scale, { x: 6.0, y: 6.0, duration: 1.1, ease: 'power2.out' });
+                        gsap.to(pulseWaveMat, { opacity: 0, duration: 1.1, ease: 'power2.out' });
+                    }
+                    showToast('Energy Core Discharged', 'Thermo-fluidic & magneto-elastic impulse wave emitted.');
+                };
+
+                document.getElementById('hud-pulse-btn').addEventListener('click', () => {
+                    if (triggerPlasmaPulseFn) triggerPlasmaPulseFn();
+                });
+
+                const choreoState = {
+                    posX: window.innerWidth >= 1024 ? 3.5 : 0,
+                    posY: 0,
+                    scale: window.innerWidth >= 1024 ? 1.0 : 0.72,
+                    ringSpread: 0,
+                    scrollTiltX: 0,
+                    scrollTiltY: 0
+                };
+
+                function getDesktopBaseX() {
+                    return window.innerWidth >= 1024 ? 3.5 : 0;
+                }
+
+                window.addEventListener('mousemove', (e) => {
+                    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+                    const ny = (e.clientY / window.innerHeight) * 2 - 1;
+                    if (isDragging) {
+                        targetRotY += (e.clientX - prevX) * 0.008;
+                        targetRotX += (e.clientY - prevY) * 0.008;
+                    } else {
+                        targetRotY = -0.22 + nx * 0.48;
+                        targetRotX = 0.12 + ny * 0.35;
+                    }
+                    prevX = e.clientX;
+                    prevY = e.clientY;
+                });
+
+                canvas.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    prevX = e.clientX;
+                    prevY = e.clientY;
+                });
+                window.addEventListener('mouseup', () => { isDragging = false; });
+
+                canvas.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        isDragging = true;
+                        prevX = e.touches[0].clientX;
+                        prevY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+
+                canvas.addEventListener('touchmove', (e) => {
+                    if (isDragging && e.touches.length === 1) {
+                        targetRotY += (e.touches[0].clientX - prevX) * 0.008;
+                        targetRotX += (e.touches[0].clientY - prevY) * 0.008;
+                        prevX = e.touches[0].clientX;
+                        prevY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+
+                window.addEventListener('touchend', () => { isDragging = false; });
+
+                // HUD Mode Switcher
+                const modeBtns = document.querySelectorAll('.hud-mode-btn');
+                modeBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        viewMode = btn.dataset.mode;
+                        playHarmonicChime(587.33, 0.2);
+                        modeBtns.forEach(b => {
+                            b.classList.remove('bg-gold-400', 'text-imperial-950', 'font-bold');
+                            b.classList.add('bg-white/5', 'text-ivory/80');
+                        });
+                        btn.classList.remove('bg-white/5', 'text-ivory/80');
+                        btn.classList.add('bg-gold-400', 'text-imperial-950', 'font-bold');
+
+                        const isBlueprint = viewMode === 'blueprint';
+                        outerBand.material = isBlueprint ? holoWireMat : gold24kMat;
+                        midTitaniumRing.material = isBlueprint ? holoWireMat : brushedTitaniumMat;
+                        eclipticRing.material = isBlueprint ? holoWireMat : champagneGoldMat;
+
+                        if (viewMode === 'kinetic') {
+                            if (typeof gsap !== 'undefined') {
+                                gsap.to(choreoState, { ringSpread: 0.9, duration: 0.8, ease: 'power3.out' });
+                            } else {
+                                choreoState.ringSpread = 0.9;
+                            }
+                            showToast('Overdrive Alignment', 'Expanding astrolabe gimbals into axial overdrive.');
+                        } else {
+                            if (typeof gsap !== 'undefined') {
+                                gsap.to(choreoState, { ringSpread: 0, duration: 0.8, ease: 'power3.out' });
+                            } else {
+                                choreoState.ringSpread = 0;
+                            }
+                            showToast(
+                                isBlueprint ? 'Holo-CAD Wireframe' : 'Imperial Orbit',
+                                isBlueprint ? 'Inspecting structural CAD wireframe topology.' : 'Engaging 24k gold horological orbit.'
+                            );
+                        }
+                    });
+                });
+
+                // HUD Speed Toggle
+                const speedCycle = [1.0, 2.4, 0.25];
+                let speedIdx = 0;
+                document.getElementById('hud-speed-btn').addEventListener('click', () => {
+                    speedIdx = (speedIdx + 1) % speedCycle.length;
+                    speedMultiplier = speedCycle[speedIdx];
+                    document.getElementById('hud-speed-label').textContent = speedMultiplier.toFixed(1) + 'x';
+                    playHarmonicChime(528, 0.15);
+                });
+
+                // HUD Reset Button
+                document.getElementById('hud-reset-btn').addEventListener('click', () => {
+                    targetRotX = 0.12;
+                    targetRotY = -0.25;
+                    speedMultiplier = 1.0;
+                    speedIdx = 0;
+                    document.getElementById('hud-speed-label').textContent = '1.0x';
+                    playHarmonicChime(660, 0.2);
+                    showToast('Gimbal Calibrated', 'Astrolabe azimuth and elevation restored.');
+                });
+
+                // Resize Handler
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    choreoState.posX = getDesktopBaseX();
+                    choreoState.scale = window.innerWidth >= 1024 ? 1.0 : 0.72;
+                });
+
+                // 60fps Render Loop with Dynamic Rotational Animations
+                const clock = new THREE.Clock();
+                const hudAngleEl = document.getElementById('hud-angle');
+                let prevAstrolabeRotY = astrolabeGroup.rotation.y;
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    const dt = clock.getDelta();
+                    const elapsed = clock.getElapsedTime();
+
+                    if (pulseBoost > 0) {
+                        pulseBoost = Math.max(0, pulseBoost - dt * 2.5);
+                    }
+
+                    astrolabeGroup.position.x += (choreoState.posX - astrolabeGroup.position.x) * 0.06;
+                    astrolabeGroup.position.y += (choreoState.posY - astrolabeGroup.position.y) * 0.06;
+                    const currentScale = astrolabeGroup.scale.x + (choreoState.scale - astrolabeGroup.scale.x) * 0.06;
+                    astrolabeGroup.scale.set(currentScale, currentScale, currentScale);
+
+                    astrolabeGroup.rotation.y += (targetRotY + choreoState.scrollTiltY - astrolabeGroup.rotation.y) * 0.055;
+                    astrolabeGroup.rotation.x += (targetRotX + choreoState.scrollTiltX - astrolabeGroup.rotation.x) * 0.055;
+
+                    // Compute angular rotation velocity for dynamic rotational animations
+                    const angularVel = Math.abs(astrolabeGroup.rotation.y - prevAstrolabeRotY) / Math.max(dt, 0.001);
+                    prevAstrolabeRotY = astrolabeGroup.rotation.y;
+                    const rotDynamics = Math.min(angularVel * 0.45, 3.2);
+
+                    const v = speedMultiplier + pulseBoost + rotDynamics;
+                    if (viewMode === 'kinetic') {
+                        outerArmillary.rotation.x += (0 - outerArmillary.rotation.x) * 0.08;
+                        outerArmillary.rotation.y += dt * 0.35 * v;
+                        middleGimbal.rotation.x += (0.35 - middleGimbal.rotation.x) * 0.08;
+                        middleGimbal.rotation.z -= dt * 0.45 * v;
+                        eclipticGimbal.rotation.y += dt * 0.55 * v;
+                    } else {
+                        outerArmillary.rotation.x = Math.sin(elapsed * 0.28) * 0.35 + rotDynamics * 0.14;
+                        outerArmillary.rotation.y += dt * 0.14 * v;
+
+                        middleGimbal.rotation.y -= dt * 0.22 * v;
+                        middleGimbal.rotation.x = Math.cos(elapsed * 0.32) * 0.42 - rotDynamics * 0.18;
+
+                        eclipticGimbal.rotation.z += dt * 0.32 * v;
+                        eclipticGimbal.rotation.x = Math.sin(elapsed * 0.45) * 0.55 + rotDynamics * 0.22;
+                    }
+
+                    // Dynamic gimbal breathing expansion & core illumination during rotation
+                    const dynamicSpread = choreoState.ringSpread + rotDynamics * 0.18;
+                    middleGimbal.position.z = dynamicSpread * 0.95;
+                    eclipticGimbal.position.z = -dynamicSpread * 0.95;
+                    coreGroup.position.z = dynamicSpread * 1.45;
+
+                    mainChronoGear.rotation.z += dt * 0.38 * v;
+                    pinionGears.forEach((pinion, idx) => {
+                        pinion.rotation.z -= dt * 1.2 * v * (idx % 2 === 0 ? 1 : -1);
+                    });
+
+                    coreGroup.rotation.y += dt * 0.48 * v;
+                    coreGroup.rotation.x += dt * 0.22 * v;
+                    const pulse = 1 + Math.sin(elapsed * 2.2) * 0.05 + pulseBoost * 0.1 + rotDynamics * 0.05;
+                    royalCrystalCore.scale.set(pulse, pulse, pulse);
+                    plasmaCoreLight.intensity = 2.4 + pulseBoost * 2.0 + rotDynamics * 0.85;
+
+                    starField.rotation.y += dt * (0.03 + rotDynamics * 0.08);
+                    starField.rotation.z = Math.sin(elapsed * 0.15) * 0.08 + rotDynamics * 0.04;
+
+                    const deg = Math.round(((astrolabeGroup.rotation.y * 180 / Math.PI) % 360 + 360) % 360);
+                    if (hudAngleEl) hudAngleEl.textContent = String(deg).padStart(3, '0') + '° AZ';
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+
+                // ScrollTrigger Astrolabe Stages (Includes #about)
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    const stages = [
+                        { id: '#hero', xDesktop: 3.5, y: 0.0, tiltX: 0.0, tiltY: 0.0, spread: 0.0 },
+                        { id: '#about', xDesktop: 3.6, y: 0.1, tiltX: 0.18, tiltY: 0.45, spread: 0.2 },
+                        { id: '#leadership', xDesktop: -3.6, y: 0.2, tiltX: 0.25, tiltY: 0.95, spread: 0.25 },
+                        { id: '#academics', xDesktop: 3.6, y: 0.1, tiltX: 0.15, tiltY: 1.5, spread: 0.35 },
+                        { id: '#research', xDesktop: -3.6, y: -0.1, tiltX: -0.2, tiltY: 2.2, spread: 0.65 },
+                        { id: '#memberships', xDesktop: 3.5, y: 0.15, tiltX: 0.3, tiltY: 2.9, spread: 0.3 },
+                        { id: '#vault', xDesktop: -3.5, y: 0.0, tiltX: -0.15, tiltY: 3.5, spread: 0.45 },
+                        { id: '#stack', xDesktop: 3.5, y: 0.0, tiltX: 0.2, tiltY: 4.1, spread: 0.5 },
+                        { id: '#correspondence', xDesktop: 0.0, y: 0.2, tiltX: 0.1, tiltY: 4.8, spread: 0.15 }
+                    ];
+
+                    function applyChoreo(st) {
+                        const isDesktop = window.innerWidth >= 1024;
+                        gsap.to(choreoState, {
+                            posX: isDesktop ? st.xDesktop : 0,
+                            posY: st.y,
+                            scrollTiltX: st.tiltX,
+                            scrollTiltY: st.tiltY,
+                            ringSpread: viewMode === 'kinetic' ? 0.9 : st.spread,
+                            duration: 1.35,
+                            ease: 'power3.inOut'
+                        });
+                    }
+
+                    stages.forEach((st) => {
+                        const el = document.querySelector(st.id);
+                        if (!el) return;
+                        ScrollTrigger.create({
+                            trigger: el,
+                            start: 'top 60%',
+                            end: 'bottom 40%',
+                            onEnter: () => applyChoreo(st),
+                            onEnterBack: () => applyChoreo(st)
+                        });
+                    });
+                }
+            } catch (err) {
+                console.error('3D Astrolabe initialization error:', err);
+            }
+        }
+
+        // ==========================================
+        // 3. DYNAMIC TYPEWRITER, SCROLL PROGRESS & GSAP ANIMATIONS
+        // ==========================================
+        const roleTitles = [
+            'Mechanical & Robotics Architect',
+            'Chairperson, MESA (DBATU)',
+            'Indian Patent Form 2 Inventor',
+            'Thermo-Fluidic Swarm Researcher',
+            'Oracle OCI AI & Cloud Engineer',
+            'Quantitative Investment Analyst'
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeletingRole = false;
+
+        function runRoleTypewriter() {
+            const targetEl = document.getElementById('dynamic-role-text');
+            if (!targetEl) return;
+            const currentFull = roleTitles[roleIndex];
+
+            if (!isDeletingRole) {
+                targetEl.textContent = currentFull.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === currentFull.length) {
+                    isDeletingRole = true;
+                    setTimeout(runRoleTypewriter, 2000);
+                    return;
+                }
+            } else {
+                targetEl.textContent = currentFull.substring(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    isDeletingRole = false;
+                    roleIndex = (roleIndex + 1) % roleTitles.length;
+                }
+            }
+            setTimeout(runRoleTypewriter, isDeletingRole ? 32 : 58);
+        }
+
+        // Scroll Progress Laser Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.width = scrolled + '%';
+        });
+
+        function initGSAPAnimations() {
+            // Smooth Scroll Transparent-to-Dark Fade-In Observer for ALL Elements Across the Page
+            const fadeTargets = document.querySelectorAll(
+                'header nav, #hero .hero-stagger, #hero .royal-card, #hero .grid > div, .reveal-section, .reveal-section h2, .reveal-section h3, .reveal-section p, .reveal-section li, .reveal-section .royal-card, .reveal-section .stack-item, .reveal-section .poll-option, #about .space-y-4 > div, #correspondence form > div, #correspondence form button, footer, footer > div > div, footer a'
+            );
+
+            fadeTargets.forEach((el) => {
+                el.classList.add('scroll-fade-item');
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const delay = parseFloat(entry.target.dataset.fadeDelay || '0');
+                            setTimeout(() => {
+                                entry.target.classList.add('is-visible');
+                                if (entry.target.tagName === 'FOOTER') {
+                                    entry.target.classList.remove('bg-imperial-950/40');
+                                    entry.target.classList.add('bg-imperial-950/95');
+                                }
+                            }, delay);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.06,
+                    rootMargin: '0px 0px -25px 0px'
+                });
+
+                // Stagger sibling elements for a smooth cascading wave across all sections
+                document.querySelectorAll('section, .grid, ul, form, footer > div, footer .grid, footer .flex').forEach((container) => {
+                    const children = container.querySelectorAll(':scope > .scroll-fade-item');
+                    children.forEach((child, idx) => {
+                        child.dataset.fadeDelay = String(Math.min(idx * 65, 390));
+                    });
+                });
+
+                fadeTargets.forEach((el) => observer.observe(el));
+            } else {
+                fadeTargets.forEach((el) => el.classList.add('is-visible'));
+            }
+        }
+
+        window.addEventListener('load', function () {
+            initImperialAstrolabe();
+            initGSAPAnimations();
+            runRoleTypewriter();
+            initDraggableCards();
+            initInteractiveClickRipples();
+        });
+
+        // Interactive Click Ripple Micro-Animation
+        function initInteractiveClickRipples() {
+            document.addEventListener('pointerdown', (e) => {
+                const target = e.target.closest('.interactive-click, button, a');
+                if (!target) return;
+                const rect = target.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                ripple.className = 'click-ripple';
+                target.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 650);
+            });
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE 3D HOLO-DECK & DRAGGABLE ARENA
+        // ==========================================
+        const holoNodes = [
+            {
+                tag: 'NODE 01 // MESA GOVERNANCE',
+                year: '2025 – PRESENT',
+                title: 'Chairperson, MESA (DBATU)',
+                desc: 'Appointed by HOD & Principal. Directed 7+ departmental engineering events, technical workshops, and cross-functional student teams.',
+                stat: 'IMPACT: 7+ EVENTS DELIVERED'
+            },
+            {
+                tag: 'NODE 02 // DUBAI RESEARCH RANK #1',
+                year: 'NOV – DEC 2021',
+                title: 'Genius Group Global (Dubai)',
+                desc: 'Authored ed-tech white papers; awarded formal LoR from Chairman Dr. Shahid Cholayil citing the highest grades in the entire cohort.',
+                stat: 'STANDING: #1 COHORT RANK'
+            },
+            {
+                tag: 'NODE 03 // HARVARD-DESIGNED FELLOWSHIP',
+                year: 'COHORT 4 • 2026',
+                title: 'Aspire Leaders Program',
+                desc: 'Selected among 22,975 global finalists out of 108,016 applicants in the leadership program co-founded by Harvard Business School faculty.',
+                stat: 'PERCENTILE: TOP 21% GLOBAL'
+            },
+            {
+                tag: 'NODE 04 // NASA JPL RECOGNITION',
+                year: '2019 – 2020',
+                title: 'NASA JPL — Scientist for a Day',
+                desc: 'Recognized by NASA Jet Propulsion Laboratory Nuclear Space Power Office for outer solar system moon research (Miranda, Triton, Charon).',
+                stat: 'DOMAIN: NUCLEAR SPACE POWER'
+            }
+        ];
+
+        function switchHoloNode(idx) {
+            const node = holoNodes[idx];
+            if (!node) return;
+            playHarmonicChime(480 + idx * 70, 0.18);
+
+            document.getElementById('holo-tag').textContent = node.tag;
+            document.getElementById('holo-year').textContent = node.year;
+            document.getElementById('holo-title').textContent = node.title;
+            document.getElementById('holo-desc').textContent = node.desc;
+            document.getElementById('holo-stat').textContent = node.stat;
+
+            const btns = document.querySelectorAll('.holo-btn');
+            btns.forEach((b, i) => {
+                if (i === idx) {
+                    b.classList.remove('bg-white/5', 'text-ivory/80');
+                    b.classList.add('bg-gold-400', 'text-imperial-950', 'font-bold');
+                } else {
+                    b.classList.remove('bg-gold-400', 'text-imperial-950', 'font-bold');
+                    b.classList.add('bg-white/5', 'text-ivory/80');
+                }
+            });
+        }
+
+        // 3D Mouse Tilt for Holo-Deck
+        // Draggable Holographic Project Cards (Desktop Drag + Mobile Native Scroll & Tap)
+        function initDraggableCards() {
+            const cards = document.querySelectorAll('.draggable-card');
+            cards.forEach(card => {
+                let startX = 0, startY = 0;
+                let currentX = 0, currentY = 0;
+                let dragging = false;
+                let moved = false;
+
+                card.addEventListener('pointerdown', (e) => {
+                    if (window.innerWidth < 1024) {
+                        // On mobile/tablet, preserve smooth native vertical page scrolling
+                        return;
+                    }
+                    dragging = true;
+                    moved = false;
+                    startX = e.clientX - currentX;
+                    startY = e.clientY - currentY;
+                    card.setPointerCapture(e.pointerId);
+                });
+
+                card.addEventListener('pointermove', (e) => {
+                    if (!dragging || window.innerWidth < 1024) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    if (Math.abs(dx - currentX) > 4 || Math.abs(dy - currentY) > 4) {
+                        moved = true;
+                    }
+                    currentX = dx;
+                    currentY = dy;
+                    card.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+                });
+
+                card.addEventListener('pointerup', (e) => {
+                    if (window.innerWidth < 1024) return;
+                    if (!dragging) return;
+                    dragging = false;
+                    card.releasePointerCapture(e.pointerId);
+                    if (!moved) {
+                        const key = card.dataset.dossier;
+                        if (key) openDossierModal(key);
+                    }
+                });
+
+                // Reliable tap handler for mobile/tablet touchscreens
+                card.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) {
+                        const key = card.dataset.dossier;
+                        if (key) openDossierModal(key);
+                    }
+                });
+
+                card._resetPos = () => {
+                    currentX = 0;
+                    currentY = 0;
+                    card.style.transform = 'translate3d(0px, 0px, 0px)';
+                };
+            });
+        }
+
+        function resetDraggableCards() {
+            playHarmonicChime(660, 0.2);
+            document.querySelectorAll('.draggable-card').forEach(c => {
+                if (c._resetPos) c._resetPos();
+            });
+            showToast('Arena Aligned', 'All holographic project plates snapped back to grid.');
+        }
+
+        // ==========================================
+        // 5. LIVE FRONTIER CONSENSUS POLL
+        // ==========================================
+        const pollCounts = [56, 43, 31, 18];
+        let hasVotedPoll = false;
+
+        function castFrontierVote(idx) {
+            playHarmonicChime(540 + idx * 60, 0.2);
+            if (!hasVotedPoll) {
+                pollCounts[idx] += 1;
+                hasVotedPoll = true;
+                showToast('Telemetry Recorded', 'Your vote has been logged to the 2030 Frontier matrix.');
+            } else {
+                showToast('Vote Already Logged', 'Thank you — live consensus percentages updated.');
+            }
+            const total = pollCounts.reduce((a, b) => a + b, 0);
+            document.getElementById('poll-total-label').textContent = total + ' FELLOWS VOTED';
+
+            pollCounts.forEach((c, i) => {
+                const pct = Math.round((c / total) * 100);
+                document.getElementById('poll-bar-' + i).style.width = pct + '%';
+                document.getElementById('poll-pct-' + i).textContent = pct + '%';
+            });
+        }
+
+        // ==========================================
+        // 6. COMMAND PALETTE (⌘K / Ctrl+K)
+        // ==========================================
+        const cmdCommands = [
+            { label: 'Jump to: Home (Top)', icon: 'fa-house', action: () => location.hash = '#hero' },
+            { label: 'Jump to: About Me', icon: 'fa-user-astronaut', action: () => location.hash = '#about' },
+            { label: 'Jump to: Leadership & 3D Holo-Deck', icon: 'fa-crown', action: () => location.hash = '#leadership' },
+            { label: 'Jump to: Academic Lineage & MBA', icon: 'fa-graduation-cap', action: () => location.hash = '#academics' },
+            { label: 'Jump to: Draggable Patents & Research Arena', icon: 'fa-atom', action: () => location.hash = '#research' },
+            { label: 'Jump to: Global Chartered Societies (7)', icon: 'fa-globe', action: () => location.hash = '#memberships' },
+            { label: 'Jump to: Certifications & Fortune 500 Vault', icon: 'fa-vault', action: () => location.hash = '#vault' },
+            { label: 'Jump to: Contact & Inquiry Terminal', icon: 'fa-paper-plane', action: () => location.hash = '#correspondence' },
+            { label: 'Inspect Spec: Indian Patent Form 2 (Bistable Joint)', icon: 'fa-stamp', action: () => openDossierModal('patent') },
+            { label: 'Inspect Spec: Thermo-Fluidic Swarm Monograph (2026)', icon: 'fa-book-atlas', action: () => openDossierModal('thermofluidic') },
+            { label: 'Action: Discharge 3D Energy Core Pulse', icon: 'fa-bolt', action: () => { if (triggerPlasmaPulseFn) triggerPlasmaPulseFn(); } },
+            { label: 'Action: Copy Email (neelkale21@gmail.com)', icon: 'fa-envelope', action: () => copyField('neelkale21@gmail.com', 'Email Address') },
+            { label: 'Action: Copy Complete CV & Registry Summary', icon: 'fa-copy', action: () => copyExecutiveDossier() }
+        ];
+
+        function renderCommandList(filter = '') {
+            const list = document.getElementById('cmd-list');
+            const q = filter.toLowerCase().trim();
+            const filtered = cmdCommands.filter(c => c.label.toLowerCase().includes(q));
+            list.innerHTML = filtered.map((c, idx) => `
+                <button data-cmd-idx="${idx}" class="cmd-row interactive-click w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-gold-400/15 text-ivory/90 hover:text-gold-200 flex items-center gap-3 transition-colors">
+                    <i class="fa-solid ${c.icon} text-plasma-300 w-4 text-center"></i>
+                    <span>${c.label}</span>
+                </button>
+            `).join('');
+
+            list.querySelectorAll('.cmd-row').forEach((btn, i) => {
+                btn.addEventListener('click', () => {
+                    closeCommandPalette();
+                    filtered[i].action();
+                });
+            });
+        }
+
+        function openCommandPalette() {
+            playHarmonicChime(600, 0.15);
+            const modal = document.getElementById('cmd-modal');
+            const input = document.getElementById('cmd-input');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            input.value = '';
+            renderCommandList('');
+            setTimeout(() => input.focus(), 30);
+        }
+
+        function closeCommandPalette() {
+            const modal = document.getElementById('cmd-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('cmd-input').addEventListener('input', (e) => renderCommandList(e.target.value));
+        document.getElementById('cmd-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'cmd-modal') closeCommandPalette();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                openCommandPalette();
+            } else if (e.key === 'Escape') {
+                closeCommandPalette();
+                closeDossierModal();
+            }
+        });
+
+        // ==========================================
+        // 7. FILTERS, CLIPBOARD & ARCHIVAL MODALS
+        // ==========================================
+
+        // Vault Filter
+        const vaultBtns = document.querySelectorAll('.vault-filter-btn');
+        const vaultCards = document.querySelectorAll('.vault-card');
+        vaultBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                playHarmonicChime(520, 0.14);
+                const filter = btn.dataset.vaultFilter;
+                vaultBtns.forEach(b => {
+                    b.classList.remove('bg-gold-400', 'text-imperial-950', 'font-bold');
+                    b.classList.add('bg-white/5', 'text-ivory/85');
+                });
+                btn.classList.remove('bg-white/5', 'text-ivory/85');
+                btn.classList.add('bg-gold-400', 'text-imperial-950', 'font-bold');
+
+                vaultCards.forEach(card => {
+                    const cats = (card.dataset.vaultCat || '').split(' ');
+                    if (filter === 'all' || cats.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Engineering Stack Filter
+        const filterBtns = document.querySelectorAll('.stack-filter-btn');
+        const stackItems = document.querySelectorAll('.stack-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                playHarmonicChime(520, 0.14);
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold-400', 'text-imperial-950', 'font-bold');
+                    b.classList.add('bg-white/5', 'text-ivory/80');
+                });
+                btn.classList.remove('bg-white/5', 'text-ivory/80');
+                btn.classList.add('bg-gold-400', 'text-imperial-950', 'font-bold');
+
+                stackItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3500);
+        }
+
+        function copyField(value, label) {
+            playHarmonicChime(660, 0.15);
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(label + ' Copied', value + ' copied to clipboard.');
+        }
+
+        function copyExecutiveDossier() {
+            playHarmonicChime(660, 0.18);
+            const text = `Neel Parag Kale | Jalgaon, Maharashtra, India | neelkale21@gmail.com | www.linkedin.com/in/neelkale | B.Tech Mechanical Engineering (Minor: Computer Engineering), DBATU (2028) | Chairperson, Mechanical Engineering Student Association (MESA, DBATU) | Aspire Leaders Program Cohort 4 Graduate (2026) | Memberships: ASME, NSPE, CSME (#220220229), Institute of Corrosion UK (#208165), IAENG (#316697), IFERP (PROF-39613794), SPS (#73131011) | Oracle OCI AI Associate (93.3%) | SEBI-NISM Certified | 8 Fortune 500 Job Simulations (Fidelity, J.P. Morgan, Bank of America, Citi, Mastercard, Infosys, City of Moreton Bay).`;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Credentials Copied', 'Complete CV & registry summary copied to clipboard.');
+        }
+
+        const executiveForm = document.getElementById('executive-form');
+        if (executiveForm) {
+            executiveForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                playHarmonicChime(740, 0.25);
+                showToast('Memorandum Sealed', 'Your inquiry has been logged for Neel Parag Kale (neelkale21@gmail.com).');
+            });
+        }
+
+        // Archival Modal Dossier Content
+        const modalDossiers = {
+            patent: {
+                badge: 'INDIAN PATENT FORM 2 SPECIFICATION',
+                title: 'Monolithic Magneto-Elastic Bistable Joint',
+                subtitle: 'Zero-Power Compliant Hystuator & Automated AutoLISP 3D Solid Generation',
+                body: `
+                    <p>Conventional robotic actuators suffer from continuous parasitic power draw when holding static postures under load. The <strong>Monolithic Magneto-Elastic Bistable Joint</strong> eliminates quiescent power consumption by coupling compliant flexure mechanics with tailored magnetic hysteresis.</p>
+                    <div class="p-4 rounded-2xl bg-imperial-950/85 border border-gold-400/25 space-y-2">
+                        <div class="font-mono text-xs text-plasma-300 uppercase">Technical Abstract &amp; IP Highlights</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-ivory/85 space-y-1.5">
+                            <li><strong>Zero-Power Equilibrium:</strong> Transitions cleanly between two deterministic angular states and locks mechanically without continuous electrical holding current.</li>
+                            <li><strong>AutoLISP 3D CAD Synthesis:</strong> Bespoke AutoLISP routines automate parametric spline-flexure solid generation and tolerance verification.</li>
+                            <li><strong>Form 2 Patent Architecture:</strong> Complete specification drafted to Indian Patent Office standards covering claims, kinematics, and embodiment geometry.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            dshape: {
+                badge: 'MSBTE DIPLOMA CAPSTONE // DEC 2024 – JUN 2025',
+                title: 'D-Shape Polythene Handle Cutting Machine',
+                subtitle: 'Precision Mechanical Design & Adjustable Automated Actuation',
+                body: `
+                    <p>Associated with the <strong>Maharashtra State Board of Technical Education (MSBTE)</strong>, this capstone machine automates the die-cutting of ergonomic D-shaped handles across commercial polythene shopping bags and industrial packaging films.</p>
+                    <div class="p-4 rounded-2xl bg-imperial-950/85 border border-gold-400/25 space-y-2">
+                        <div class="font-mono text-xs text-plasma-300 uppercase">Mechanical Design &amp; Operational Architecture</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-ivory/85 space-y-1.5">
+                            <li><strong>Adjustable Tooling &amp; Feed:</strong> Configurable stroke and die-alignment mechanisms accommodate multiple handle geometries and polymer sheet thicknesses.</li>
+                            <li><strong>Full AutoCAD Engineering Blueprints:</strong> Complete orthographic, assembly, and tolerance drawings drafted in AutoCAD.</li>
+                            <li><strong>Scalable Automation Concept:</strong> Modular drive architecture designed for seamless transition from semi-automatic operator feed to continuous fully automatic throughput.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            thermofluidic: {
+                badge: 'SCIENTIFIC MONOGRAPH // SEPTEMBER 2026',
+                title: 'Internal Thermo-Fluidic Analog Computation for Zero-Silicon Swarm Kinematics',
+                subtitle: 'Logic-Gated Microfluidic Oscillators & Thermal-Feedback Control',
+                body: `
+                    <p>Authored in <strong>September 2026</strong>, this monograph establishes a post-semiconductor control architecture for autonomous robotic swarms operating in environments where conventional silicon electronics fail.</p>
+                    <div class="p-4 rounded-2xl bg-imperial-950/85 border border-gold-400/25 space-y-2">
+                        <div class="font-mono text-xs text-plasma-300 uppercase">Technical Abstract &amp; Scientific Breakthroughs</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-ivory/85 space-y-1.5">
+                            <li><strong>Logic-Gated Microfluidic Oscillators:</strong> Embedded fluidic channels execute threshold switching and phase synchronization via coupled pressure-temperature feedback.</li>
+                            <li><strong>Zero-Silicon Swarm Phase-Locking:</strong> Coordinates collective multi-agent locomotion gaits without microprocessors, transistors, or vulnerable digital buses.</li>
+                            <li><strong>Extreme Environment Immunity:</strong> Engineered for high-radiation orbital, nuclear, and high-temperature industrial regimes.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            rtg: {
+                badge: 'INDEPENDENT CONCEPT STUDY // 2026',
+                title: 'Energy Autonomy in Robotics: Nuclear-Powered Self-Sustaining Robots for Swarm Deployment in Extreme Environments',
+                subtitle: 'RTG-Powered Persistent Energy-Hub Nodes & Mathematical Framework',
+                body: `
+                    <p>An independent theoretical engineering study formulating a heterogeneous swarm energy topology for deep-space, polar, and subterranean missions.</p>
+                    <div class="p-4 rounded-2xl bg-imperial-950/85 border border-gold-400/25 space-y-2">
+                        <div class="font-mono text-xs text-plasma-300 uppercase">System Architecture &amp; Mathematical Framework</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-ivory/85 space-y-1.5">
+                            <li><strong>Persistent RTG Energy Hubs:</strong> Integrates Radioisotope Thermoelectric Generator (RTG) mother-nodes capable of continuous multi-year thermal-to-electric power generation.</li>
+                            <li><strong>Energy-Aware Swarm Graph Routing:</strong> Mathematical scheduling model governing dynamic rendezvous, wireless/contact energy transfer, and mission endurance optimization.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            selfhealing: {
+                badge: 'INDEPENDENT CONCEPT STUDY // 2026',
+                title: 'Design of a Self-Healing Search-and-Rescue and Space-Exploration Robot with Multi-Layer Protective Skin',
+                subtitle: 'Three-Layer Self-Healing Skin & Multi-Modal Sensing Architecture',
+                body: `
+                    <p>Conceptual systems study addressing mechanical abrasion, puncture, and structural fatigue in unstructured disaster-response rubble and extraterrestrial regolith.</p>
+                    <div class="p-4 rounded-2xl bg-imperial-950/85 border border-gold-400/25 space-y-2">
+                        <div class="font-mono text-xs text-plasma-300 uppercase">Tri-Layer Protective Skin &amp; Sensing</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-ivory/85 space-y-1.5">
+                            <li><strong>Three-Layer Self-Healing Architecture:</strong> Combines an abrasion-resistant outer barrier, a micro-vascular healing agent middle layer, and a structural elastomeric substrate.</li>
+                            <li><strong>Multi-Modal Damage Telemetry:</strong> Embedded tactile, thermal, and impedance sensors localize breach events and trigger autonomous thermal/chemical sealing.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            software: {
+                badge: 'FULL-STACK MOBILE & OFFLINE-FIRST SYSTEMS',
+                title: 'Android Applications (Java/Kotlin) & React Native + Couchbase Lite Persistence',
+                subtitle: 'End-to-End Mobile Engineering & Offline CRUD Synchronization',
+                body: `
+                    <p>Software engineering portfolio bridging native mobile development with resilient edge-database persistence for low-connectivity field operations.</p>
+                    <div class="p-4 rounded-2xl bg-imperial-950/85 border border-gold-400/25 space-y-2">
+                        <div class="font-mono text-xs text-plasma-300 uppercase">Software Architecture Highlights</div>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-ivory/85 space-y-1.5">
+                            <li><strong>Native Android Engineering (2021&ndash;2022):</strong> Designed, built, and tested full-lifecycle Android applications in Java and Kotlin using the Android SDK.</li>
+                            <li><strong>Infosys Power Programmer Simulation (Apr 2022):</strong> Integrated local Couchbase Lite NoSQL storage with React Native to guarantee deterministic offline CRUD data persistence.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        function openDossierModal(key) {
+            const d = modalDossiers[key];
+            if (!d) return;
+            playHarmonicChime(620, 0.2);
+            document.getElementById('modal-badge').textContent = d.badge;
+            document.getElementById('modal-title').textContent = d.title;
+            document.getElementById('modal-subtitle').textContent = d.subtitle;
+            document.getElementById('modal-body').innerHTML = d.body;
+
+            const modal = document.getElementById('dossier-modal');
+            const card = document.getElementById('dossier-modal-card');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeDossierModal() {
+            const modal = document.getElementById('dossier-modal');
+            const card = document.getElementById('dossier-modal-card');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        document.getElementById('dossier-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'dossier-modal') closeDossierModal();
+        });
+    </script>
+</body>
+</html>
